@@ -849,6 +849,16 @@ html:not(.phone) #goalcard>b{font-size:clamp(22px,2.5vw,33px);white-space:nowrap
 #pactip h4{margin:0 0 -3px;font:400 18px/1 'Limelight',serif;color:#ffd97a}#pactip .pt{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:start}#pactip i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#a02632,#3a0810 75%);box-shadow:0 0 0 1.5px #14040a,0 0 0 3px #d9a648}#pactip svg{width:31px;height:31px;display:block}#pactip b{display:block;font:400 18px/1.05 'Limelight',serif;color:#ffe9ae}#pactip p{margin:3px 0 0;font-size:16px;line-height:1.1;color:#f0dfc0}#pactip .g{color:#a8f0a0}#pactip .b{color:#ff9a8a}#pactip em{display:block;margin-top:4px;font:700 14.5px/1 'Cormorant SC',serif;color:#ffd06a}#pactip .pt:nth-of-type(n+4) i{width:30px;height:30px;margin:0 7px}#pactip .pt:nth-of-type(n+4) svg{width:21px;height:21px}
 .phone #fbar{margin-top:0}.land #hud>#omen,.land #hud>#hxchip{grid-column:1;grid-row:auto}.land #hud:has(>#omen:not([hidden]),>#hxchip:not([hidden])) #boons{grid-row:1/6}.land #omen{width:190px;margin:0 0 4px}.land #fbar{height:auto}
 .hxagain{display:block;margin:14px auto 0;padding:9px 20px 10px;border:0;cursor:pointer;font:400 18px/1 'Limelight',serif;color:#f6e6ff;background:linear-gradient(#7a34b8,#3a1068);border-radius:3px 12px 3px 12px;box-shadow:0 0 0 1.5px #1a0430,0 0 0 3px #d9a648,0 4px 10px #0006}.hxagain:hover{filter:brightness(1.2)}.hxagain:focus-visible{outline:3px solid #ffd97a;outline-offset:4px}
+.nosoul .purse{display:none!important}
+#shop #oath{flex:none;display:flex;align-items:center;justify-content:center;gap:11px;margin:9px 3px 0;padding:8px 12px 9px 9px;border-radius:4px 15px 4px 15px;background:var(--weave),linear-gradient(100deg,#54101c,#1c070c 80%);box-shadow:0 0 0 1px #14040a,0 0 0 2.5px #b98a3c}#oath i{flex:none;width:36px;height:36px;display:grid;place-items:center}#oath svg{width:36px;height:36px;display:block}#oath p{margin:0;font-size:15.5px;line-height:1.05;color:#dcc598}#oath b{display:block;margin-top:2px;font:400 20px/1.05 'Limelight',serif;color:#ffdf8a}
+.phone #shop #oath{margin-top:6px;padding:5px 12px 6px 9px}.land #oath i,.land #oath svg{width:28px;height:28px}.land #oath b{font-size:17px}.land #oath p{font-size:14px}
+.page:has(.howwin){display:flex;flex-direction:column}.page:has(.howwin)>*{flex:none}
+.howwin{margin:auto 5px 3px;padding:13px 16px 12px;text-align:center;color:#f3dfb4;border-radius:5px 20px 5px 20px;background:radial-gradient(ellipse 70% 120% at 50% 0,#a3202e,#0000 75%),linear-gradient(#5e101c,#2a070e);box-shadow:0 0 0 2px #2a070e,0 0 0 5px #d9a648,0 0 0 6.5px #2a070e,inset 0 0 0 4px #2a070e00,inset 0 0 0 5px #d9a64866,0 6px 14px #3a1408aa}
+.howwin small{display:block;font-size:16px;line-height:1;color:#f0c97a}.howwin b{display:block;margin:3px 0 8px;font:400 29px/1.05 'Limelight',serif;color:#ffe9ae;text-shadow:0 2px 0 #2a0408,0 0 18px #ff7a1a88}.howwin div{display:flex;justify-content:center;gap:5px}.howwin svg{width:min(29px,8%);height:auto;filter:saturate(.35) brightness(.72)}.howwin svg.on{filter:drop-shadow(0 0 6px #ffb23a)}.howwin p{margin:8px 0 0!important;font-size:16px;line-height:1.1;color:#f3dfb4}
+.port .howwin,.land .howwin{margin:18px 6px 22px}.port .howwin b{font-size:25px}
+#reroll{display:flex;align-items:center;align-self:flex-end;width:max-content;margin:1px 7px 6px auto;padding:3px 7px 4px 6px;gap:0;min-height:0;border:0;border-radius:11px;background:#0000;box-shadow:none;color:#c9ab74;font:600 14px/1 'Cormorant SC',serif;text-shadow:none;cursor:pointer;opacity:.75;transition:opacity .2s,background .2s}#reroll svg{width:15px;height:15px;flex:none;transition:rotate .45s}#reroll span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .3s,opacity .2s,margin .3s}#reroll b{display:flex;align-items:center;gap:1px;margin-left:5px;font:600 14px/1 'Cormorant SC',serif;color:#a8d8e8}#reroll b svg{width:13px;height:13px;rotate:none!important}
+#reroll:hover,#reroll:focus-visible{opacity:1;background:#0006}#reroll:hover>svg,#reroll:focus-visible>svg{rotate:180deg}#reroll:hover span,#reroll:focus-visible span,.phone #reroll span{max-width:110px;opacity:1;margin-left:6px}#reroll:disabled{opacity:.42;cursor:default}
+.land #jobs:not(.min){position:fixed;left:10px;bottom:7px;margin:0;width:222px}.land #hud:has(#jobs:not(.min)){z-index:6}
 </style>
 </head>
 <body>
@@ -870,7 +880,7 @@ html:not(.phone) #goalcard>b{font-size:clamp(22px,2.5vw,33px);white-space:nowrap
  <button id="altarbtn" class="ib" title="Altar [S]"></button>
  <div id="corner"><button id="ledgerbtn" class="ib" title="Log [L]"></button><button id="menubtn" class="ib gear" title="Settings [Esc]"></button></div>
  <canvas id="check" width="640" height="640" hidden></canvas>
- <aside id="shop"><div class="awn"></div><div class="fan"><i></i><i></i><i></i><i></i></div><div id="crest"></div><h2>Black Market</h2><button id="shopclose" aria-label="Close the market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><div class="rule"></div><div id="list"><div id="sold">Claimed in full</div></div></aside>
+ <aside id="shop"><div class="awn"></div><div class="fan"><i></i><i></i><i></i><i></i></div><div id="crest"></div><h2>Black Market</h2><button id="shopclose" aria-label="Close the market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><div class="rule"></div><div id="list"><div id="sold">Claimed in full</div></div><div id="oath"><i></i><p>Money won’t beat the house.<b>Ten 6s in a row will.</b></p></div></aside>
  <div id="dock">
   <div id="hex" hidden>Slowed<div><i></i></div></div>
   <div id="say" class="say"></div>
@@ -880,7 +890,7 @@ html:not(.phone) #goalcard>b{font-size:clamp(22px,2.5vw,33px);white-space:nowrap
  </div>
 </main>
 <aside id="dieup" aria-live="polite"><span class="win"><canvas id="dudie" width="240" height="240"></canvas></span><div><small id="duhead"></small><b id="duname"></b><p id="dusub"></p><small id="dufoot"></small></div></aside>
-<div id="goalcard" aria-live="polite"><small>How to beat the house</small><b>Roll ten 6s in a row</b><div class="gc"></div><p>Every 6 lights a candle. Any other face can blow them all out. Light all ten and you win.</p></div>
+<div id="goalcard" aria-live="polite"><small>How to beat the house</small><b>Roll ten 6s in a row</b><div class="gc"></div><p>Each 6 lights a candle. Light all ten and you win.</p></div>
 <aside id="pactip" role="tooltip"></aside>
 <div id="hxcard" aria-live="assertive"><span class="hxc big"></span><div><small>You are cursed</small><b></b><p></p><em></em></div></div>
 <div id="dim"></div><div id="cring"></div><button id="snd"></button><aside id="coach" aria-live="polite"><i id="cico"></i><small id="cstep"></small><b id="ctitle"></b><p id="ctext"></p><div><button id="cskip">Skip tutorial</button><button id="cgot">Got it</button></div></aside>
@@ -892,7 +902,7 @@ html:not(.phone) #goalcard>b{font-size:clamp(22px,2.5vw,33px);white-space:nowrap
  <div class="menu"><div id="saveinfo" class="fine"></div><div class="erow"><button id="dicebtn" class="ib case"></button><button id="enter">Enter the casino</button></div><div class="row trio3"><button id="taltar" class="ib" aria-label="Altar"></button><button id="how" class="ib" aria-label="How to play"></button><button id="tset" class="ib gear" aria-label="Settings"></button></div><div class="fine">Game made by: FreeZ / Matīss Jasnovs. Version 6.6.6</div></div>
 </section>
 <section class="screen" id="rbintro" tabindex="-1" role="dialog" aria-labelledby="rbit"><div class="dh"><h2 id="rbit">Blackjack</h2></div><div id="rbart"></div><div class="rbnote"><p class="say">You beat the house once. Now the dealer plays for more than money.</p><ul><li><b>Call red or black.</b> Every 3 to 5 minutes he turns a card. A quarter of your purse is at stake. Win, and you may go double or nothing.</li><li><b>Keep the cards you win.</b> They build your hand. Each one adds 5% to all winnings, even in the next Circle.</li><li><b>Reach 17 to 20 and cash in for souls.</b> Hit 21 exactly for 10 souls and an Ace: one extra mark when you descend. Go over, and the hand is gone.</li></ul></div><button id="rbgot">Got it</button></section>
-<section class="screen" id="hxintro" tabindex="-1" role="dialog" aria-labelledby="hxit"><div class="dh"><h2 id="hxit">Curses</h2></div><div id="hxart"></div><p class="say">Your Hellfire woke something. Now it is watching you.</p><div class="hx3"><div class="hp"><div class="hxdemo" id="hxd1"></div><p><b>The eye opens</b>Every roll fills it. After about 80 rolls, the dealer curses you.</p></div><div class="hp"><div class="hxdemo" id="hxd2"></div><p><b>Strike three times</b>Hit the gold three times in a row and the curse breaks. The light turns around after every hit.</p></div><div class="hp"><div class="hxdemo" id="hxd3"></div><p><b>Miss, and you carry it</b>It stays for 31 to 44 rolls. Or pay the dealer a few souls to lift it early.</p></div></div><button id="hxgot">Let him try</button></section>
+<section class="screen" id="hxintro" tabindex="-1" role="dialog" aria-labelledby="hxit"><div class="dh"><h2 id="hxit">Curses</h2></div><div id="hxart"></div><p class="say">Your Hellfire woke something. Now it is watching you.</p><div class="hx3"><div class="hp"><div class="hxdemo" id="hxd1"></div><p><b>The eye opens</b>Every roll fills it. After about 80, a curse strikes.</p></div><div class="hp"><div class="hxdemo" id="hxd2"></div><p><b>Strike three times</b>Hit the gold three times to break the curse.</p></div><div class="hp"><div class="hxdemo" id="hxd3"></div><p><b>Miss, and you carry it</b>The curse stays for 31 to 44 rolls, or until you pay souls.</p></div></div><button id="hxgot">Let him try</button></section>
 <section class="screen" id="rbscr" tabindex="-1" role="dialog" aria-labelledby="rbhead"><div class="dh"><h2 id="rbhead">Blackjack</h2></div>
  <div id="rbhand"><div id="rbcards"></div><div id="rbinfo"><p><b id="rbtot">0</b><span id="rbbonus"></span></p><div id="rbladder"></div></div><button id="rbstand" hidden></button></div>
  <p class="say" id="rbsub" aria-live="polite"></p>
@@ -1236,12 +1246,16 @@ function newJob(s,rng=Math.random){
  const pool=JOBS.filter(x=>!s.jobs.some(j=>j.id===x.id||x.big&&byId(JOBS,j.id).big)&&(!x.big||s.contracts>=3)&&(!x.ok||x.ok(s)));let r=rng()*pool.reduce((a,x)=>a+x.w,0),i=0;
  while(i<pool.length-1&&(r-=pool[i].w)>=0)i++;const x=pool[i],k=Math.floor(rng()*3);
  return {id:x.id,n:x.n[k],from:x.of(s),souls:x.big?[10,13,16][k]:k+1+(x.hard?1:0),pay:(x.big?[150,210,280]:[15,25,40])[k]}}
+const rerollCost=s=>3+(s.rerolls|0);
+function reroll(s,rng=Math.random){const old=s.jobs,neu=[];while(neu.length<3)neu.push(newJob({...s,jobs:[...old,...neu]},rng));s.jobs=neu;s.rerolls=(s.rerolls|0)+1}
 const fillJobs=(s,rng)=>{while(s.jobs.length<3)s.jobs.push(newJob(s,rng))};
-return {JOBS,jobOf,jobAt,fillJobs,SEALS,ALTAR,altar,sealsOpen,heirloom,bankSouls,HEX,SWAP,swapLeft,stuck,tooLate,CURSES,OMEN,SPELL,omenAt,liftCost,drawCurse,wet,DICE,dieE,has,nextStreak,gates,dieX,interest,seize:s=>mul(s,'seize'),UPGRADES,newRun,price,canBuy,progress,rollTime,frenzyNeed,frenzyLen,goldChance,critChance,checkDue,checkSpec,waxChance,faces,probs,pickFace,hauntNeed,hauntLen,hauntable,hauntBan,LOCKS,isNear,guessOdds,mul,debtDue,candleX,dealNeed,comboX,payout,avgRoll,resolveHand,HANDS,DEALS,dealDue,drawDeals,takeDeal,tickBoons,tithe,offline,MARKS,drawMarks,circleName,ACH,LINES};
+return {rerollCost,reroll,JOBS,jobOf,jobAt,fillJobs,SEALS,ALTAR,altar,sealsOpen,heirloom,bankSouls,HEX,SWAP,swapLeft,stuck,tooLate,CURSES,OMEN,SPELL,omenAt,liftCost,drawCurse,wet,DICE,dieE,has,nextStreak,gates,dieX,interest,seize:s=>mul(s,'seize'),UPGRADES,newRun,price,canBuy,progress,rollTime,frenzyNeed,frenzyLen,goldChance,critChance,checkDue,checkSpec,waxChance,faces,probs,pickFace,hauntNeed,hauntLen,hauntable,hauntBan,LOCKS,isNear,guessOdds,mul,debtDue,candleX,dealNeed,comboX,payout,avgRoll,resolveHand,HANDS,DEALS,dealDue,drawDeals,takeDeal,tickBoons,tithe,offline,MARKS,drawMarks,circleName,ACH,LINES};
 })();
 
 // ---------- visual ----------
 /* House Always Wins: 3D stage. Defines exactly one global: createStage(canvas) */
+// fingers that move: lift angles for index, middle, ring, little finger and thumb, one hand then the other
+const HANDS3={u:{value:new Float32Array(10)},nails:[],palms:[]};
 function createStage(canvas){
 'use strict';
 const T3=THREE,V3=T3.Vector3,Q4=T3.Quaternion,PI=Math.PI,rnd=a=>(Math.random()-.5)*a,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
@@ -1477,6 +1491,12 @@ const manU={uJaw:{value:0},uLid:{value:0},uShut:{value:0},uBrow:{value:0},uRed:{
   const skinC=C(0xa8623f),darkC=C(0x32100a),redC=C(0x8c3420),kc=new T3.Color(),col=[];
   for(let i=0;i<nv;i++){const o=HO[i]/255,r=(HR[i]>>4)/15,cr=(HR[i]&15)/15;kc.copy(skinC).lerp(redC,r*.34).lerp(darkC,clamp((1-o)*1.05+cr*.24));col.push(kc.r,kc.g,kc.b)}
   const skinM=std({vertexColors:true,roughness:.6,envMapIntensity:.28}),nailM=std({color:C(0xb87a62),roughness:.32,envMapIntensity:.5}),shirtM=std({color:C(0xd8ccba),roughness:.75,envMapIntensity:.35,side:T3.DoubleSide});
+  // which finger is a point on? Past the webs each finger is an island of its own in the mesh
+  const aT=new Float32Array(nv*4),lab=new Int32Array(nv).map((_,i)=>i),find=i=>{while(lab[i]!=i)i=lab[i]=lab[lab[i]];return i},FX=HP=>i=>HP[i]/2e5,co=FX(HP),far=i=>co(i*3+2)>.056&&co(i*3)<.0262;
+  for(let f=0;f<ix.length;f+=3)for(const[a,b]of[[ix[f],ix[f+1]],[ix[f+1],ix[f+2]]])if(far(a)&&far(b))lab[find(a)]=find(b);
+  const tipOf=HAND.n.slice(0,4).map(q=>{let best=0,bd=9;for(let i=0;i<nv;i++)if(far(i)){const d=Math.hypot(co(i*3)-q[0],co(i*3+1)-q[1],co(i*3+2)-q[2]);if(d<bd){bd=d;best=i}}return find(best)});
+  for(let i=0;i<nv;i++){const x=co(i*3),z=co(i*3+2);if(far(i)){const f=tipOf.indexOf(find(i));if(f>=0)aT.set([smooth(.056,f==3?.072:.082,z),.044,.056,f],i*4)}else if(x>.0262&&z>.018)aT.set([smooth(.006,.028,(x-.030)*.53+(z-.018)*.85),.028,.022,4],i*4)}
+  skinM.onBeforeCompile=q=>{q.uniforms.uTap=HANDS3.u;q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aT;uniform float uTap[10];mat2 tapR(){float a=uTap[int(aT.w+.5)]*aT.x,c=cos(a),s=sin(a);return mat2(c,-s,s,c);}').replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal.yz=tapR()*objectNormal.yz;').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.yz=tapR()*(transformed.yz-aT.yz)+aT.yz;')};skinM.customProgramCacheKey=()=>'fingers';
   const px=new Uint8Array(HS.length*4);HS.forEach((v,i)=>px[i*4+3]=v);const shT=new T3.DataTexture(px,40,40,T3.RGBAFormat);shT.magFilter=shT.minFilter=T3.LinearFilter;shT.needsUpdate=true;
   // sleeves: one skin from the shoulder seam of his coat, round the elbow, to the cuff on the table
   const coatM=std({vertexColors:true,roughness:.70,envMapIntensity:.40});
@@ -1501,11 +1521,11 @@ const manU={uJaw:{value:0},uLid:{value:0},uShut:{value:0},uBrow:{value:0},uRed:{
   for(const s of[-1,1]){const arm=new T3.Group();arm.position.x=-.04;man.add(arm);const flip=(q,f)=>{const o=q.slice();if(f)for(let i=0;i<o.length;i+=3){const t=o[i+1];o[i+1]=o[i+2];o[i+2]=t}return o},mir=q=>q.map((v,i)=>i%3?v:v*s);
    {const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(mir(sp),3));g.setAttribute('normal',new T3.Float32BufferAttribute(mir(sn),3));g.setAttribute('color',new T3.Float32BufferAttribute(sc,3));g.setAttribute('aA',new T3.Float32BufferAttribute(sa,1));g.setIndex(flip(si,s<0));add(g,coatM,0,0,0,arm,{cast:1})}
    const P2=new Float32Array(nv*3);for(let i=0;i<nv;i++){P2[i*3]=HP[i*3]/2e5*-s;P2[i*3+1]=HP[i*3+1]/2e5;P2[i*3+2]=HP[i*3+2]/2e5}
-   const g=new T3.BufferGeometry();g.setAttribute('position',new T3.BufferAttribute(P2,3));g.setAttribute('color',new T3.Float32BufferAttribute(col,3));g.setIndex(flip(ix,s>0));g.computeVertexNormals();
-   const palm=new T3.Group();arm.add(palm);palm.position.set(s*.60,.003,.745);palm.rotation.y=-s*YW;palm.scale.setScalar(K);add(g,skinM,0,0,0,palm,{cast:1});
-   for(const q of HAND.n){const m=add(new T3.SphereGeometry(1,14,10),nailM,q[0]*-s,q[1],q[2],palm),y=new V3(q[3]*-s,q[4],q[5]),z=new V3(q[6]*-s,q[7],q[8]);m.quaternion.setFromRotationMatrix(new T3.Matrix4().makeBasis(new V3().crossVectors(y,z),y,z));m.scale.set(q[9],.0019,q[9]*1.22)}
+   const g=new T3.BufferGeometry();g.setAttribute('position',new T3.BufferAttribute(P2,3));g.setAttribute('color',new T3.Float32BufferAttribute(col,3));g.setIndex(flip(ix,s>0));{const t=aT.slice();if(s>0)for(let i=3;i<t.length;i+=4)t[i]+=5;g.setAttribute('aT',new T3.BufferAttribute(t,4))}g.computeVertexNormals();
+   const palm=new T3.Group();arm.add(palm);palm.position.set(s*.60,.003,.745);palm.rotation.y=-s*YW;palm.scale.setScalar(K);HANDS3.palms.push({g:palm,p:palm.position.clone(),s});add(g,skinM,0,0,0,palm,{cast:1});
+   for(const q of HAND.n){const m=add(new T3.SphereGeometry(1,14,10),nailM,q[0]*-s,q[1],q[2],palm),y=new V3(q[3]*-s,q[4],q[5]),z=new V3(q[6]*-s,q[7],q[8]);m.quaternion.setFromRotationMatrix(new T3.Matrix4().makeBasis(new V3().crossVectors(y,z),y,z));m.scale.set(q[9],.0019,q[9]*1.22);{const f=HAND.n.indexOf(q);HANDS3.nails.push({m,k:f+(s>0?5:0),p:m.position.clone(),q:m.quaternion.clone(),y:f==4?.028:.044,z:f==4?.022:.056})}}
    // the dark where skin meets felt
-   {const m=new T3.Mesh(new T3.PlaneGeometry(.24,.24),new T3.MeshBasicMaterial({map:shT,transparent:true,opacity:.8,depthWrite:false,color:0x000000,polygonOffset:true,polygonOffsetFactor:-2}));m.geometry.rotateX(PI/2);m.geometry.scale(-s,1,1);m.material.side=T3.DoubleSide;m.position.set(.02*-s,.0006,.02);m.renderOrder=1;palm.add(m)}
+   {const m=new T3.Mesh(new T3.PlaneGeometry(.24,.24),new T3.MeshBasicMaterial({map:shT,transparent:true,opacity:.8,depthWrite:false,color:0x000000,polygonOffset:true,polygonOffsetFactor:-2}));m.geometry.rotateX(PI/2);m.geometry.scale(-s,1,1);m.material.side=T3.DoubleSide;m.position.set(.02*-s,.0006,.02);m.renderOrder=1;palm.add(m);HANDS3.palms[HANDS3.palms.length-1].sh=m}
    const D=new V3(dir.x*s,dir.y,dir.z),on=k=>[(wrist.x+dir.x*k)*s,wrist.y+dir.y*k,wrist.z+dir.z*k];
    const cuff=add(cyl(.089,.093,.085,36,true),shirtM,...on(.040),arm,{cast:1});cuff.quaternion.setFromUnitVectors(new V3(0,1,0),D);
    const trim=add(new T3.TorusGeometry(.1085,.0055,8,48),brass,...on(.053),arm,{cast:1});trim.quaternion.setFromUnitVectors(new V3(0,0,1),D);
@@ -1826,6 +1846,20 @@ st.finale=p=>{phase=p|0;phT=0;phAt=performance.now();if(phase>=1){over=true;coin
  const vis=phase!=3;if(phase==3)solids.forEach(o=>o.visible=false);if(phase==3)propRoot.forEach(o=>o.visible=false);flames.visible=vis;cone.visible=vis;fogs[0].visible=fogs[1].visible=phase<2;contact.visible=phase<2};
 // ---------- frame
 const cp=new V3(),cl=new V3(),qv=new V3();
+// what his hands do while he waits: drum the fingers, tap one of them, stretch, or pat the felt
+const FID={drum:{d:1.75,f(t,i){const o=[.27,.18,.09,0][i];if(i==4)return 0;let v=0;for(let r=0;r<3;r++)v=Math.max(v,hump((t-o-r*.46)/.27));return v*.46}},
+ tap:{d:1.35,f:(t,i)=>i?i==4?0:hump(t/1.35)*.06:Math.max(hump(t/.26),hump((t-.42)/.26),hump((t-.84)/.26))*.5},
+ stretch:{d:2.6,two:1,f:(t,i)=>hump((t-[.18,.12,.06,0,.25][i])/2.2)*[.44,.40,.42,.50,.34][i]},
+ pat:{d:1.15,palm:t=>Math.max(hump(t/.36),hump((t-.52)/.36))*.13,f:(t,i)=>i==4?0:Math.max(hump(t/.36),hump((t-.52)/.36))*.16}},hump=u=>u>0&&u<1?Math.sin(u*PI)**1.5:0;
+let fid=null,fidT=0,fidW=3.2,fidWas='',fidQ=new T3.Quaternion(),fidV=new V3(1,0,0);
+function fidget(dt,M){const H3=HANDS3,u=H3.u.value;
+ if(fid&&(fidT+=dt)>FID[fid.k].d+.3)fid=null;
+ if(M=='angry'&&fidWas!='angry'&&!fid&&!phase)fidW=0;fidWas=M;
+ if(!fid&&!phase&&(fidW-=dt)<=0){const r=Math.random(),k=M=='angry'?'drum':r<.42?'drum':r<.66?'tap':r<.84?'pat':'stretch';fid={k,h:Math.random()*2|0};fidT=0;fidW=3.5+Math.random()*4.5}
+ for(let h=0;h<2;h++){const a=fid&&(FID[fid.k].two||fid.h==h)?FID[fid.k]:null;for(let i=0;i<5;i++)u[h*5+i]=(a?a.f(fidT,i):0)+(i<4&&!phase?.022*(1+Math.sin(time*.8+i*1.3+h*2)):0);
+  const p=H3.palms[h],t=a&&a.palm?a.palm(fidT):0;if(p.t!==t){p.t=t;p.g.rotation.order='YXZ';p.g.rotation.x=-t;qv.set(0,.03,-.05).multiplyScalar(2.5);const c=Math.cos(t),n=Math.sin(t),y=qv.y*c+qv.z*n*1,z=qv.z*c-qv.y*n;fidV.set(0,qv.y-y,qv.z-z).applyAxisAngle(cp.set(0,1,0),p.g.rotation.y);p.g.position.copy(p.p).add(fidV);p.sh.material.opacity=.8*(1-t*4)}}
+ for(const n of H3.nails){const a=u[n.k],c=Math.cos(a),q=Math.sin(a),y=n.p.y-n.y,z=n.p.z-n.z;n.m.position.set(n.p.x,n.y+y*c+z*q,n.z+z*c-y*q);n.m.quaternion.copy(fidQ.setFromAxisAngle(fidV.set(1,0,0),-a)).multiply(n.q)}}
+st.fidget=(k,h=0,t=0)=>{fid={k,h};fidT=t;fidW=5};
 st.update=(dt,g)=>{
  g=g||{};dt=clamp(dt||0,0,.1);{const want=phase?0:1;if(side!=want){side+=(want-side)*Math.min(1,dt*2.5);if(Math.abs(want-side)<.002)side=want;setCam()}}const now=performance.now(),el=now-lastNow;lastNow=now;if(el>3&&el<200&&!document.hidden){frameMs=mix(frameMs,el,.06);if(frameMs>24)slowFor+=el;else slowFor=Math.max(0,slowFor-el*2);if(autoQ&&slowFor>2600&&q!='low'){st.setQuality(q=='high'?'medium':'low',1);frameMs=16;fastFor=0;drops++}fastFor=frameMs<18.5?fastFor+el:0;if(autoQ&&drops<3&&fastFor>15000&&q!=topQ){fastFor=0;st.setQuality(q=='low'?'medium':'high',1)}}
  time+=dt;uT.value=time;phT+=dt;if(phase==2)phT=Math.max(phT,(performance.now()-phAt)/1000);const sd=dt*(g.slow?.25:1);
@@ -1851,6 +1885,7 @@ st.update=(dt,g)=>{
  const lg=M=='laugh'?1:0,L=[M=='angry'?.17:M=='offer'?.13:M=='shock'?-.10:0,M=='laugh'?-.16+Math.sin(time*13)*.05:M=='angry'?.12:M=='shock'?-.12:0,M=='offer'?.14:M=='angry'?rnd(.05):0,M=='laugh'?.75+Math.sin(time*13)*.25:M=='angry'?.55:M=='shock'?.7:0];
  lean=damp(lean,L[0]+(1-play)*.06,5,dt);headX=damp(headX,L[1],8,dt);headZ=damp(headZ,L[2]+Math.sin(time*.4)*.03,6,dt);open=damp(open,L[3],14,dt);handUp=damp(handUp,M=='offer'?1:0,5,dt);
  look.x=damp(look.x,ptr.x,7,dt);look.y=damp(look.y,ptr.y,7,dt);
+ fidget(dt,M);
  const br=Math.sin(time*1.5);rise=damp(rise,phase==1?1:phase==2?1.3:0,.9,dt);
  // which face he wears
  if(phase)hornOn=1;if(hornT>0)hornT-=dt;const cross=hornOn||hornT>0,was=horn;horn=cross?Math.min(1,horn+dt/.42):Math.max(0,horn-dt/.65);
@@ -2908,7 +2943,7 @@ function buildBook({D,ART,$,mini,fmt,clock,get,pers,sound,deny}){
  const SPREADS=[
  ['run','This run','greed','#8a1420','#4a0610',s=>{
   const die=D.DICE.find(d=>d.id==s.die)||D.DICE[0],ms=s.marks.map(i=>D.MARKS.find(m=>m.id==i)).filter(Boolean),bs=s.boons.map(b=>[b,D.DEALS.find(d=>d.id==b.id)]).filter(b=>b[1]);
-  return[head('This run','greed',s.circle>1?'Circle '+s.circle:'')+kv('Total won',fmt(s.total))+kv('Rolls',s.rolls.toLocaleString('en-US'))+kv('Best roll',fmt(s.best))+kv('Best combo',s.combo+1)+kv('Hands paid',s.hands)+kv('Right guesses',s.guess+' of '+s.asked)+kv('Dead centre in a row',s.perfRow|0)+kv('Hellfires',s.frenzies)+kv('Bargains signed',s.deals|0)+kv('Upgrades owned',Math.floor(100*D.progress(s))+'%')+kv('Time at the table',clock(s.time)),
+  return[head('This run','greed',s.circle>1?'Circle '+s.circle:'')+kv('Total won',fmt(s.total))+kv('Rolls',s.rolls.toLocaleString('en-US'))+kv('Best roll',fmt(s.best))+kv('Best combo',s.combo+1)+kv('Hands paid',s.hands)+kv('Right guesses',s.guess+' of '+s.asked)+kv('Dead centre in a row',s.perfRow|0)+kv('Hellfires',s.frenzies)+kv('Bargains signed',s.deals|0)+kv('Upgrades owned',Math.floor(100*D.progress(s))+'%')+kv('Time at the table',clock(s.time))+`<div class="howwin"><small>How to beat the house</small><b>Roll ten 6s in a row</b><div>${Array.from({length:10},(_,i)=>mini(6).replace('<svg ',`<svg class="${i<s.candles?'on':''}" `)).join('')}</div><p>${s.candles?`${s.candles} of 10 so far`:'Each 6 lights a candle. Light all ten and you win.'}</p></div>`,
   head('What you carry','soul')+'<h3>Die in play</h3>'+deed(die.name,`${die.boon} ${die.bane}`)+(s.bj&&s.bj.length?'<h3>Blackjack hand</h3>'+deed(s.bj.map(c=>c[0]).join(' '),`Worth 5% more winnings per card, ${5*s.bj.length}% now`):'')+(ms.length?'<h3>Marks</h3>'+ms.map(m=>deed(m.name,m.desc)).join(''):'')+'<h3>Bargains in force</h3>'+(bs.length?bs.map(([b,d])=>deed(d.name+(b.left>0&&b.left<1e6?`, ${b.left} rolls left`:''),`${d.boon} ${d.price}`)).join(''):'<p class="lead">None. The dealer is patient.</p>')]}],
  ['rules','Rules','eye','#a8701a','#5a3208',()=>[
   head('House rules','eye')+'<p class="lead">You win when you roll ten 6s in a row. Every 6 lights a candle.</p><div class="goal">'+Array.from({length:10},(_,i)=>`<i style="--i:${i}"></i>`).join('')+'</div><ol class="steps">'
@@ -2943,7 +2978,7 @@ function buildBook({D,ART,$,mini,fmt,clock,get,pers,sound,deny}){
   head('His six curses','chain')+D.CURSES.map(c=>{const n=P.hexed&&P.hexed[c.id]|0,now=s.curse&&s.curse.id==c.id;return `<div class="hxrow${now?' now':''}"><span class="hxc">${ic(c.id)}</span><div><b>${c.name}${now?`<em>${s.curse.left} left</em>`:n?`<em>Met ${n>1?n+' times':'once'}</em>`:''}</b><p>${c.desc}</p><small>${c.say}</small></div></div>`}).join('')]],
  ['deals','Deals','marked','#4a1a2a','#1c060e',(s,P)=>{const tag={common:'Common',uncommon:'Uncommon',rare:'Rare',legendary:'Legendary'},row=d=>{const k=P.signed.includes(d.id);return `<div class="bg ${d.rarity}${k?'':' shut'}">${ic(d.id)}<b>${d.name}<em>${tag[d.rarity]}</em></b><p>${k?`<span class="up">${d.boon}</span> <span class="dn">${d.price}</span> ${d.rolls?d.rolls+' rolls.':d.instant?'At once.':''}`:'Sign it once to reveal its terms'}</p></div>`},half=Math.ceil(D.DEALS.length/2)-2,n=D.dealNeed(s),tied=s.boons.some(b=>b.left>0&&b.left<1e6);
   return[head('Bargains','marked',P.signed.length+' of '+D.DEALS.length+' signed')+kv('He offers every',n+' rolls')+kv('Next offer',tied?'10 rolls or more after this one ends':s.sinceDeal>=n?'waiting now':'in '+(n-s.sinceDeal)+' rolls')+'<h3>His offers</h3>'+LIST.slice(0,half).map(row).join(''),head('More bargains','loan')+LIST.slice(half).map(row).join('')]}],
- ['deeds','Deeds','crit','#2a6a3a','#0e3018',s=>[0,1].map(h=>(h?head('And more','crit'):head('Deeds','crit',s.ach.length+' of '+D.ACH.length)+'<p class="lead">Each one adds 5% to all winnings.</p>')+D.ACH.slice(h*11,h*11+11).map(a=>deed(a.name,a.desc,s.ach.includes(a.id))).join(''))]];
+ ['deeds','Deeds','crit','#2a6a3a','#0e3018',(s,P)=>[0,1].map(h=>(h?head('And more','crit'):head('Deeds','crit',s.ach.length+' of '+D.ACH.length)+'<p class="lead">'+(P.deedOn?'Each one adds 5% to all winnings.':'Locked until the dealer’s first bargain. Then each one adds 5% to all winnings.')+'</p>')+D.ACH.slice(h*11,h*11+11).map(a=>deed(a.name,a.desc,s.ach.includes(a.id))).join(''))]];
  const QM='<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M14.500 17Q13.500 5.500 25 5.500Q36.500 5.500 36 15.500Q35.500 21.500 29 24.500Q25 26.500 25 32M25 41.500V41.600" stroke="#0c0a10" stroke-width="10"/><path d="M14.500 17Q13.500 5.500 25 5.500Q36.500 5.500 36 15.500Q35.500 21.500 29 24.500Q25 26.500 25 32M25 41.500V41.600" stroke="#d4cce0" stroke-width="6"/></g></svg>';
  const L=$('pgL'),R=$('pgR'),book=$('book'),tabs=$('tabs');let at=0,busy=null;
  const corner='<svg viewBox="0 0 52 52" aria-hidden="true"><path d="M3 50V14Q3 3 14 3H50Q48 18 34 18Q30 30 18 34Q18 48 3 50Z" fill="url(#aGold)" stroke="#1a0406" stroke-width="2"/><circle cx="15" cy="15" r="6" fill="url(#aRed)" stroke="#1a0406" stroke-width="1.500"/></svg>';
@@ -2998,11 +3033,11 @@ try{const d=JSON.parse(localStorage.getItem(DICEKEY));if(d){const whole=v=>Math.
  if(Array.isArray(d.bj))P.bj=d.bj.filter(c=>Array.isArray(c)&&/^([2-9]|10|[AJQK])$/.test(c[0])&&/^(hearts|diamonds|spades|clubs)$/.test(c[1])).slice(0,12);P.ace=clamp(d.ace|0,0,3);if(Array.isArray(d.signed))P.signed=D.DEALS.map(x=>x.id).filter(i=>d.signed.includes(i));
  for(const a of D.ALTAR){const l=clamp(d.altar&&d.altar[a.id]|0,0,a.max);if(l)P.altar[a.id]=l;for(let i=0;i<l;i++)spent+=a.cost(i)}
  P.got=Math.max(whole(d.got),P.souls+spent);P.seal=clamp(d.seal|0,1,D.sealsOpen(P.got));if(Array.isArray(d.deeds))P.deeds=D.ACH.map(a=>a.id).filter(i=>d.deeds.includes(i));if(Array.isArray(d.offers))P.offers=d.offers.filter(i=>D.ALTAR.some(a=>a.id==i));
- P.own=D.DICE.map(x=>x.id).filter(i=>(d.own||[]).includes(i));P.unseen=(d.unseen||[]).filter(i=>P.own.includes(i));P.wins=Math.max(P.wins,d.wins|0);P.rb=d.rb|0;P.hx=d.hx==2?2:0;P.hexed=d.hexed&&typeof d.hexed=='object'?d.hexed:{};P.pact=+!!(d.pact===undefined?P.got||d.wins:d.pact);if(d.tut&&typeof d.tut=='object')P.tut=d.tut;else if(P.wins)P.tut={done:1};if(P.own.includes(d.sel))P.sel=d.sel}}catch(e){}
+ P.own=D.DICE.map(x=>x.id).filter(i=>(d.own||[]).includes(i));P.unseen=(d.unseen||[]).filter(i=>P.own.includes(i));P.wins=Math.max(P.wins,d.wins|0);P.rb=d.rb|0;P.hx=d.hx==2?2:0;P.hexed=d.hexed&&typeof d.hexed=='object'?d.hexed:{};P.pact=+!!(d.pact===undefined?P.got||d.wins:d.pact);P.deedOn=+!!(d.deedOn===undefined?P.pact||(d.deeds||[]).length:d.deedOn);if(d.tut&&typeof d.tut=='object')P.tut=d.tut;else if(P.wins)P.tut={done:1};if(P.own.includes(d.sel))P.sel=d.sel}}catch(e){}
 const saveDice=()=>{if(!noSave)try{localStorage.setItem(DICEKEY,JSON.stringify(P))}catch(e){}};
 // a save from before the altar is paid for the deeds and wins it already has
 if(!P.deeds){P.deeds=D.ACH.map(a=>a.id).filter(i=>s.ach.includes(i));const n=3*P.deeds.length+20*P.wins;P.souls+=n;P.got+=n;if(n)saveDice()}
-if(s.deals)P.pact=1;
+if(s.deals)P.pact=P.deedOn=1;
 s.die=P.sel;s.altar=P.altar;s.bj=P.bj;if(!s.haunt||s.haunt.ask===undefined)s.haunt={f:0,left:0,ask:0,now:0,charge:99};if(!Array.isArray(s.haunt.bans))s.haunt.bans=s.haunt.ban?[s.haunt.ban]:[];s.guess|=0;s.asked|=0;if(s.curse&&!(s.curse.left>0&&D.CURSES.some(c=>c.id==s.curse.id)))s.curse=null;P.hexed=P.hexed||{};P.hx|=0;s.jobs=(s.jobs||[]).filter(j=>D.jobOf(j));s.dry|=0;
 // one timed bargain at a time; pacts that last the whole run do not count
 const bound=()=>s.boons.some(b=>b.left>0&&b.left<1e6),dealDue=()=>!bound()&&(D.dealDue(s)||!P.pact&&s.sinceDeal>=20);
@@ -3162,15 +3197,16 @@ function ui(){
  for(const b of s.boons){const e=document.querySelector(`.pactc[data-id="${b.id}"]`);if(e){const d=D.DEALS.find(x=>x.id==b.id);e.querySelector('strong').textContent=b.left;e.querySelector('s').style.transform=`scaleX(${clamp(b.left/(d&&d.rolls||b.left),0,1)})`;e.classList.toggle('low',b.left<=5)}}
  if(tipOn)tipOn.isConnected?tipShow(tipOn):tipHide();
  jobs();caseMark();altarMark();
- const dd=dealDue();if(dd&&$('deal').hidden&&on){sfx.dealOpen();line('deal','offer');banner('A bargain awaits','The dealer has an offer for you',2);if(!s.seen.deal&&!guided('deal'))setTimeout(()=>{if(live()&&!chk&&dealDue()&&!s.seen.deal){s.seen.deal=1;openDeal()}},900)}$('deal').hidden=!dd;
+ const dd=dealDue();if(dd&&on&&!P.deedOn){P.deedOn=1;saveDice();later(4,()=>toast('Deeds are open','Each one adds 5% to all winnings. Look in the log'))}if(dd&&$('deal').hidden&&on){sfx.dealOpen();line('deal','offer');banner('A bargain awaits','The dealer has an offer for you',2);if(!s.seen.deal&&!guided('deal'))setTimeout(()=>{if(live()&&!chk&&dealDue()&&!s.seen.deal){s.seen.deal=1;openDeal()}},900)}$('deal').hidden=!dd;
 }
 
 // tasks: three at a time, each pays cash and souls
+$('oath').firstChild.innerHTML=ART.icon('luck');
 function jobs(){if(!on||cine||s.won)return;
  // one task to begin with: his bargain opens the altar
  if(!P.pact&&!s.jobs.some(j=>j.id=='pact'))s.jobs=[{id:'pact',n:1,from:s.deals|0,souls:5,pay:10}];
  const quick=()=>s.jobs=[{id:'rolls',n:10,from:s.rolls,souls:3,pay:10},{id:'sixes',n:3,from:s.sixes,souls:2,pay:10},{id:'hits',n:1,from:s.hits,souls:2,pay:10}];
- for(const j of s.jobs.filter(j=>D.jobAt(s,j)>=j.n)){s.jobs.splice(s.jobs.indexOf(j),1);const v=j.pay*D.avgRoll(s);s.money+=v;s.total+=v;s.contracts++;gainSouls(j.souls);toast('Task done: '+D.jobOf(j).t(j.n),`+${many(j.souls)}, +${fmt(v)}`);sfx.contract();if(j.id=='pact'){P.pact=1;saveDice();quick();openGate();break}}
+ for(const j of s.jobs.filter(j=>D.jobAt(s,j)>=j.n)){s.jobs.splice(s.jobs.indexOf(j),1);const v=j.pay*D.avgRoll(s);s.money+=v;s.total+=v;s.contracts++;P.pact=1;gainSouls(j.souls);toast('Task done: '+D.jobOf(j).t(j.n),`+${many(j.souls)}, +${fmt(v)}`);sfx.contract();if(j.id=='pact'){saveDice();quick();openGate();break}}
  if(P.pact)D.fillJobs(s);jobUi()}
 // the chain falls off the altar
 function openGate(){altarMark();later(1.5,()=>{sfx.seal();banner('The altar opens','Souls buy blessings that last forever',5);const b=$('altarbtn');b.classList.add('freed');setTimeout(()=>b.classList.remove('freed'),2600)})}
@@ -3179,9 +3215,11 @@ const jobText=j=>{if(j.id!='pact')return D.jobAt(s,j)+' of '+j.n;const n=Math.ma
 const jobsOpen=()=>opt.tasks===undefined?!isPhone&&innerHeight>=700||!!P.pact&&guided('tasks'):opt.tasks;
 function jobUi(){const box=$('jobs'),show=jobsOpen(),k=show+s.jobs.map(j=>j.id+j.n+'.'+j.from).join();
  if(box.k!==k){const old=box.ids||[];box.k=k;box.ids=s.jobs.map(j=>j.id+j.from);box.classList.toggle('min',!show);
-  box.innerHTML=`<button id="jobhead" aria-expanded="${show}" aria-label="Tasks, ${show?'hide':'show'} the list">${ART.icon('contract')}<b>Tasks</b><span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9L12 16L19 9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`+(show?'<div class="joblist">'+s.jobs.map((j,i)=>`<div class="job${old.length&&!old.includes(box.ids[i])?' fresh':''}"><i>${ART.icon(D.jobOf(j).icon)}</i><div><span>${D.jobOf(j).t(j.n)}</span><u><s></s></u><em></em></div><b aria-label="pays ${many(j.souls)}">+${j.souls}${soulIc}</b></div>`).join('')+'</div>':'');
+  box.innerHTML=`<button id="jobhead" aria-expanded="${show}" aria-label="Tasks, ${show?'hide':'show'} the list">${ART.icon('contract')}<b>Tasks</b><span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9L12 16L19 9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`+(show?'<div class="joblist">'+s.jobs.map((j,i)=>`<div class="job${old.length&&!old.includes(box.ids[i])?' fresh':''}"><i>${ART.icon(D.jobOf(j).icon)}</i><div><span>${D.jobOf(j).t(j.n)}</span><u><s></s></u><em></em></div><b aria-label="pays ${many(j.souls)}">+${j.souls}${soulIc}</b></div>`).join('')+(s.jobs.some(j=>j.id=='pact')?'':`<button type="button" id="reroll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9A8 8 0 1 0 20 14M19.500 3.500V9.200H13.800" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reroll tasks</span><b></b></button>`)+'</div>':'');
+  if($('reroll')){$('reroll').onclick=()=>{const n=D.rerollCost(s);if(!live()||P.souls<n){sfx.denied();return}P.souls-=n;D.reroll(s);saveDice();altarMark();sfx.cardFlip(2);jobUi();save()};$('reroll').onpointerenter=()=>sfx.hover()}
   $('jobhead').onclick=()=>{opt.tasks=!jobsOpen();saveOpt();sfx.click();jobUi();$('jobhead').blur()};$('jobhead').onpointerenter=()=>sfx.hover()}
  const rows=box.querySelectorAll('.job');s.jobs.forEach((j,i)=>{const n=D.jobAt(s,j);if(rows[i]){rows[i].querySelector('s').style.transform=`scaleX(${j.id=='pact'?Math.min(1,s.sinceDeal/20):n/j.n})`;rows[i].querySelector('em').textContent=jobText(j)}});
+ {const r=$('reroll');if(r){const n=D.rerollCost(s),h=n+soulIc;if(r.h!==h){r.h=h;r.querySelector('b').innerHTML=h;r.setAttribute('aria-label',`Reroll all three tasks for ${many(n)}`)}r.disabled=P.souls<n;r.title=P.souls<n?`You need ${many(n)}`:'Swap all three tasks for new ones'}}
  // folded away, it still shows the task closest to done
  const near=[...s.jobs].sort((a,b)=>D.jobAt(s,b)/b.n-D.jobAt(s,a)/a.n)[0];box.querySelector('#jobhead span').textContent=show||!near?'':jobText(near);$('jobhead').style.setProperty('--p',show||!near?0:D.jobAt(s,near)/near.n)}
 
@@ -3245,9 +3283,10 @@ const lvl=a=>P.altar[a.id]|0,rootOf=a=>D.ALTAR.find(x=>x.b==a.b&&x.t==a.t-1),fed
 const offers=()=>D.ALTAR.filter(a=>woken(a)&&lvl(a)<a.max&&P.souls>=a.cost(lvl(a))).map(a=>a.id);
 function soulUi(){for(const e of document.querySelectorAll('.purse')){const t=String(P.souls);if(e.t===t)continue;const n=e.t!==undefined;e.t=t;e.innerHTML=soulIc+`<b>${t}</b>`;e.setAttribute('aria-label',many(P.souls));if(n){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}}
 // the mark on the altar, like the one on the dice case: a broken seal, or a blessing you can newly afford
-function altarMark(){soulUi();const now=offers();if(P.offers.some(i=>!now.includes(i)))P.offers=P.offers.filter(i=>now.includes(i));
+function altarMark(){document.documentElement.classList.toggle('nosoul',!P.pact);soulUi();const now=offers();if(P.offers.some(i=>!now.includes(i)))P.offers=P.offers.filter(i=>now.includes(i));
  const mark=P.pact&&modal!='altarscr'&&(D.sealsOpen(P.got)>P.seal||now.some(i=>!P.offers.includes(i)));for(const i of['altarbtn','taltar','endaltar']){$(i).classList.toggle('new',!!mark);$(i).classList.toggle('sealed',!P.pact)}}
-function gainSouls(n){const was=D.sealsOpen(P.got);P.souls+=n;P.got+=n;s.soulsRun+=n;saveDice();altarMark();sfx.soul();
+// no souls before the first task is done
+function gainSouls(n){if(!P.pact)return 0;const was=D.sealsOpen(P.got);P.souls+=n;P.got+=n;s.soulsRun+=n;saveDice();altarMark();sfx.soul();
  const f=document.createElement('span');f.className='soulup';f.innerHTML='+'+n+soulIc;$('where').append(f);setTimeout(()=>f.remove(),1500);
  const k=D.sealsOpen(P.got);if(k>was)toast(`Seal ${ROMAN[k-1]} can break`,'New blessings wait at the altar');return n}
 $('altarbtn').innerHTML=ART.altarArt()+'<i class="alock">'+LOCK+'</i><span>Altar</span><b class="bang">!</b>';$('endaltar').innerHTML=ART.altarArt()+'<i class="alock">'+LOCK+'</i><span>The altar</span><b class="bang">!</b>';$('taltar').innerHTML=ART.altarArt()+'<i class="alock">'+LOCK+'</i><span>Altar</span><b class="bang">!</b>';
@@ -3464,7 +3503,7 @@ function land(){
  // his next offer is never closer than ten rolls to the end of the last bargain
  {const tied=bound(),gone=D.tickBoons(s)||[];if(tied&&!bound())s.sinceDeal=Math.min(s.sinceDeal,D.dealNeed(s)-10);for(const n of gone)toast(`${n} has ended`,`Next bargain in ${Math.max(1,D.dealNeed(s)-s.sinceDeal)} rolls`)}
  hauntSettle(face,right);hxRoll();
- D.ACH.forEach(a=>{if(!s.ach.includes(a.id)&&a.test(s)){s.ach.push(a.id);const first=!P.deeds.includes(a.id);if(first){P.deeds.push(a.id);gainSouls(3)}toast(a.name,a.desc+' +5% gains'+(first?', +3 souls':''));sfx.achievement()}});
+ let told=0;if(P.deedOn)D.ACH.forEach(a=>{if((!told||s.candles>=10)&&!s.ach.includes(a.id)&&a.test(s)){told=1;s.ach.push(a.id);const first=!!P.pact&&!P.deeds.includes(a.id);if(first){P.deeds.push(a.id);gainSouls(3)}toast(a.name,a.desc+' +5% gains'+(first?', +3 souls':''));sfx.achievement()}});
  $('money').classList.remove('bump');void $('money').offsetWidth;$('money').classList.add('bump');
  checkDice();if(s.candles>=10){jobs();finale()}else ui();
 }
@@ -3482,11 +3521,11 @@ $('oeye').innerHTML=hexEye();
 let hxWait=0,hxNow=false;const hxOn=()=>P.hx>0,hxDue=()=>hxOn()&&!s.curse&&s.omen>=s.omenAt&&(frz<=0||hxNow);
 // the introduction opens the moment the first Hellfire is over: rolls hold, the market shuts, nothing else goes first.
 // With every upgrade a new Hellfire can start at once, so the second one counts as the end of the first
-let hxOwed=0;
-function hxClock(dt){if(P.hx||!(s.frenzies||s.curse||hxNow)){hxOwed=0;return false}
- if(!hxOwed){if(frz>0&&s.frenzies<2&&!hxNow)return false;hxOwed=.01}
+let hxOwed=0,hxAsk=false;
+function hxClock(dt){if(!hxAsk&&(P.hx||!(s.frenzies||s.curse||hxNow))){hxOwed=0;return false}
+ if(!hxOwed){if(frz>0&&s.frenzies<2&&!hxNow&&!hxAsk)return false;hxOwed=.01}
  if(rolling||chk)return false;hxOwed+=dt;if(hxOwed<.7||bw&&hxOwed<4)return true;
- hxOwed=0;shutShop();sfx.dealOpen();sfx.demonLaugh();stage.mood('angry',4);line('hex','offer');hxOpen('Curses unlocked');return true}
+ hxOwed=0;hxAsk=false;shutShop();sfx.dealOpen();sfx.demonLaugh();stage.mood('angry',4);line('hex','offer');hxOpen('Curses');return true}
 function hxOpen(t){$('hxit').textContent=t;openModal('hxintro')}
 const hxStrike=()=>{s.omen=s.omenAt;hxNow=true;sfx.heartbeat(1);ui();later(1,()=>{if(live()&&!rolling&&!chk&&hxDue())roll()})};
 $('hxgot').onclick=()=>{if(modal!='hxintro')return;const first=!P.hx;if(first){P.hx=2;s.omen=0;s.omenAt=D.omenAt();saveDice()}sfx.dealTake();closeModal();ui();save();wait=Math.max(wait,.4);if(first&&hxNow)hxStrike()};
@@ -3497,7 +3536,7 @@ function hxUi(){const o=$('omen'),c=s.curse,live=hxOn()&&!s.won,k=clamp(s.omen/s
   box.querySelector('s').style.transform=`scaleX(${c.left/c.of})`;box.classList.toggle('low',c.left<=5);const h=`Lift<span>${n}${soulIc}</span>`;if(b.h!=h){b.h=h;b.innerHTML=h}b.disabled=P.souls<n;b.title=`Pay ${many(n)} to lift it now [X]. ${many3(c.left)} left`}}
 // one hit of three: the light turns around and the gold jumps
 function hxStep(c,perfect){c.step++;c.dir=-c.dir;c.t=.08;c.sp*=c.learn?1:1.08;c.at=c.a+c.dir*(2.1+Math.random()*2.3);sfx.hit(perfect);stage.fx('shock',.45+c.step*.2);flash('#a060ff',.25);banner(c.step==1?'One':'Two',c.step==1?'Two more':'One more',4,'hexb')}
-function hxWard(){s.wards++;gainSouls(1);sfx.hit(true);sfx.seal();sfx.hexOff();stage.fx('shock',1);stage.fx('coins',.5);flash('#c08aff',.5);banner('Curse broken','The eye shuts, and you take a soul',5,'hexb');line('ward','shock');ui()}
+function hxWard(){s.wards++;gainSouls(1);sfx.hit(true);sfx.seal();sfx.hexOff();stage.fx('shock',1);stage.fx('coins',.5);flash('#c08aff',.5);banner('Curse broken',P.pact?'The eye shuts, and you take a soul':'The eye shuts',5,'hexb');line('ward','shock');ui()}
 function hxFall(){const c=s.curse=D.drawCurse(s),d=curseOf(c.id),e=$('hxcard');s.lastCurse=c.id;s.falls++;P.hexed[c.id]=(P.hexed[c.id]|0)+1;saveDice();sfx.hexOn();sfx.laugh();stage.mood('laugh',2.4);stage.horns(4);flash('#5a14b8',.6);if(!opt.calm)stage.fx('shake',.35);line('hex','laugh');
  e.querySelector('.hxc').innerHTML=hexIcon(c.id);e.querySelector('b').textContent=d.name;e.querySelector('p').textContent=d.desc;e.querySelector('em').textContent=`${many3(c.left)}, or ${many(D.liftCost(s))} to lift it`;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('show'),4200);ui();save()}
 function hxLift(t,sub){const d=curseOf(s.curse.id);s.curse=null;s.omen=0;s.omenAt=D.omenAt();$('hxcard').classList.remove('show');sfx.hexOff();toast(t.replace('$',d.name),sub);ui();save()}
@@ -3529,7 +3568,7 @@ function card(name,parts,i,id){const b=document.createElement('button');b.classN
 function openDeal(){
  if(!live()||chk||!dealDue())return;learnt('deal');
  s.seen.deal=1;const cs=D.drawDeals(s,Math.random);if(!cs.length){s.sinceDeal=0;return}
- $('dealcards').replaceChildren(...cs.map((c,i)=>{const b=card(c.name,[['good',c.boon],['bad',c.price],['dur',c.rolls?`For ${c.rolls} rolls`:c.instant?'At once':'For the rest of this run']],i,c.id);b.onclick=()=>{if(modal!='dealscr')return;const r=D.takeDeal(s,c.id,Math.random);if(!P.signed.includes(c.id)){P.signed.push(c.id);saveDice()}s.sinceDeal=0;s.deals=(s.deals|0)+1;if(s.gift){gainSouls(s.gift);s.gift=0}sfx.dealTake();closeModal();stage.fx('hand',.8);flash('#a3161f',.35);banner(c.name,typeof r=='string'?r:'The deal is struck',4);say(pick(D.LINES.buy),'laugh');if(c.rolls){sfx.demonLaugh();faceCheck()}s.money=Math.max(0,s.money);syncStage();ui();save()};setTimeout(()=>sfx.cardFlip(i),i*140);return b}));
+ $('dealcards').replaceChildren(...cs.map((c,i)=>{const b=card(c.name,[['good',c.boon],['bad',c.price],['dur',c.rolls?`For ${c.rolls} rolls`:c.instant?'At once':'For the rest of this run']],i,c.id);b.onclick=()=>{if(modal!='dealscr')return;const r=D.takeDeal(s,c.id,Math.random);if(!P.signed.includes(c.id)){P.signed.push(c.id);saveDice()}s.sinceDeal=0;s.deals=(s.deals|0)+1;if(s.gift){P.pact=1;gainSouls(s.gift);s.gift=0}sfx.dealTake();closeModal();stage.fx('hand',.8);flash('#a3161f',.35);banner(c.name,typeof r=='string'?r:'The deal is struck',4);say(pick(D.LINES.buy),'laugh');if(c.rolls){sfx.demonLaugh();faceCheck()}s.money=Math.max(0,s.money);syncStage();ui();save()};setTimeout(()=>sfx.cardFlip(i),i*140);return b}));
  stage.mood('offer',30);setScene('deal');openModal('dealscr');
 }
 $('refuse').onclick=()=>{s.sinceDeal=0;sfx.dealRefuse();closeModal();line('refuse','angry');ui()};
@@ -3598,7 +3637,7 @@ for(const i of['rbred','rbblack','rbgot','hxgot','hxlift','rbwalk','rbride','rbs
 const later=(sec,f)=>setTimeout(f,sec*1000);
 function cineSay(t,sec=3){const e=$('cinetext');e.textContent=t;e.style.opacity=1;clearTimeout(cineSay.t);cineSay.t=setTimeout(()=>e.style.opacity=0,sec*1000)}
 function finale(){
- cine=true;s.won=true;s.picks=D.dieE(s).marks||1;uncurse(true);s.curse=null;$('hxcard').classList.remove('show');P.wins++;s.bank=gainSouls(D.bankSouls(s));checkDice();saveDice();frz=0;chk=null;held=false;coinOn=false;stage.showCoin(false);stage.hover(false);$('check').hidden=true;save();
+ cine=true;s.won=true;s.picks=D.dieE(s).marks||1;uncurse(true);s.curse=null;$('hxcard').classList.remove('show');P.wins++;P.pact=P.deedOn=1;s.bank=gainSouls(D.bankSouls(s));checkDice();saveDice();frz=0;chk=null;held=false;coinOn=false;stage.showCoin(false);stage.hover(false);$('check').hidden=true;save();
  body.className='playing cine';setScene('finale');sfx.finale(1);stage.finale(1);sfx.knock();
  cineSay('Ten sixes. That is not possible.',2.8);
  later(3.2,()=>cineSay('Nobody leaves this table. NOBODY.',2.8));later(3.4,()=>sfx.voice('angry',6));
@@ -3628,7 +3667,7 @@ $('leave').onclick=()=>{save();location.reload()};
 
 // flow
 function play(){
- uncurse(true);rb=null;rbDue=0;rbWait=2.6;cine=false;on=true;rolling=false;chk=null;hxNow=false;hxOwed=0;$('check').hidden=true;frz=0;gold=false;auto=!!s.L.dealer;wait=1.7;coinT=40*(1-.08*D.altar(s,'plate'));shown=s.money;$('money').textContent=fmt(shown);fresh=false;
+ uncurse(true);rb=null;rbDue=0;rbWait=2.6;cine=false;on=true;rolling=false;chk=null;hxNow=hxAsk=false;hxOwed=0;$('check').hidden=true;frz=0;gold=false;auto=!!s.L.dealer;wait=1.7;coinT=40*(1-.08*D.altar(s,'plate'));shown=s.money;$('money').textContent=fmt(shown);fresh=false;tutHold=3;if(guided('goal')&&!P.tut.roll)wait=3.2; // the devil shows for 2 seconds, then one more to breathe
  $('title').classList.remove('show');body.className='playing';stage.title(false);syncStage();stage.setSign('?','Place your bet',s.faced.slice(-6));scene='play';music.scene('play');if(!s.rolls&&!guided('roll'))dieQ.push({id:s.die,head:'Selected die',sub:dieOf(s.die).id=='std'?'No tricks. No curses.':dieOf(s.die).boon,foot:P.own.length?(isTouch?'Tap Dice':'Press C')+' to swap it now, free of charge':'Eleven other dice are hidden here'});handHint();ui();resize();reveal(2);if(P.moved){const n=P.moved;P.moved=0;saveDice();later(3,()=>toast('The altar was rebuilt',`${many(n)} returned to you. Spend them again`))}sfx.demonLaugh();stage.mood('laugh',2);
  if(s.rolls<1)later(2.2,()=>{line('greet','offer');if(!guided('roll'))goalCard()});else later(2.2,()=>{if(live())line('greet','offer')});
 }
@@ -3669,19 +3708,19 @@ const Tap=()=>isTouch?'Tap':'Click',atTable=()=>live()&&!chk,atAltar=()=>modal==
 const ringSide=()=>isLand?'right':'bottom';
 const deedTab=()=>$('tabs').querySelector('[data-k=deeds]');
 const TUT=[
- {id:'deeds',when:()=>modal=='ledscr',at:()=>rectOf(deedTab()),side:()=>isPhone?'bottom':'left',t:'Deeds raise your winnings',b:()=>`The Deeds page lists special feats. Each one you complete adds 5% to all your winnings, and pays 3 souls the first time. ${Tap()} the bookmark to see them all.`},
- {id:'fate',when:()=>live()&&chk&&chk.learn&&chk.kind=='fate'&&!chk.hush,at:ringRect,side:ringSide,t:'Seize fate',b:()=>`A light circles the die. ${isTouch?'Tap anywhere':'Click or press Space'} when it touches the gold. Gold pays ×3, the bright centre pays ×5. No rush, it keeps circling until you hit it.`},
- {id:'curse',when:()=>live()&&chk&&chk.learn&&chk.kind=='curse'&&!chk.hush,at:ringRect,side:ringSide,t:'Break the curse',b:()=>`Strike the gold three times in a row. The light turns around after every hit. This one waits for you. The next ones will not.`},
- {id:'defy',when:()=>live()&&chk&&chk.learn&&chk.kind=='defy'&&!chk.hush,at:ringRect,side:ringSide,t:'Defy the house',b:()=>`At 3, 6 and 9 candles the dealer cheats. Strike the moving gold to keep your candles and win big. This one waits for you. The next ones are faster, and a miss snuffs two candles.`},
- {id:'goal',when:()=>atTable()&&!P.tut.roll,at:()=>rectOf($('goal')),side:()=>isPhone&&!isLand?'bottom':'right',t:'Roll ten 6s in a row to win',b:()=>`This is how you beat the house. Every 6 lights one candle. Any other face can blow them all out.`},
- {id:'roll',when:atTable,at:()=>rectOf($('roll')),side:()=>isPhone?'top':'left',t:'Now roll the die',b:()=>`Every face pays you, and higher faces pay more. ${isTouch?'Tap Roll, or tap the table.':'Click Roll, or hold Space to keep rolling.'}`,also:()=>[rectOf($('goal'))]},
- {id:'market',when:()=>live()&&!chk&&!!cheapest(),at:()=>rectOf(isPhone&&!shopOpen?$('shopbtn'):cheapest()),side:()=>isPhone?shopOpen?'bottom':'top':'left',t:'Your first upgrade',b:()=>isPhone&&!shopOpen?'You can afford something. Open the market.':`Anything that glows is yours to buy. ${Tap()} it to win more on every roll.`},
- {id:'tasks',when:()=>atTable()&&!shopOpen&&!!P.pact&&s.rolls>=20,at:()=>rectOf(isPhone&&!isLand&&document.querySelector('.joblist')||$('jobs')),side:()=>isPhone&&!isLand?document.querySelector('.joblist')?'top':'bottom':'right',t:'Tasks pay souls',b:()=>`Finish a task to earn the souls shown beside it. A new one takes its place. ${Tap()} the title to open or fold the list.`},
- {id:'deal',when:()=>atTable()&&!shopOpen&&!$('deal').hidden,at:()=>rectOf($('deal')),side:'left',t:'The dealer’s bargain',b:()=>`He has three offers. Each one gives you something and takes something. ${P.pact?'You can always refuse.':'Sign one to open the altar.'}`},
- {id:'altar',when:()=>atTable()&&!shopOpen&&!!P.pact&&!!P.tut.tasks&&offers().length>0,at:()=>rectOf($('altarbtn')),side:()=>isPhone?'bottom':'top',t:'The altar calls',b:()=>`You have enough souls for a blessing. Blessings stay with you in every run. Open the altar.`},
- {id:'paths',when:atAltar,at:nodesRect,side:'top',t:'Three paths',b:()=>`Flame pays more. Fate speeds up the die and promises you sixes. Grave gives richer coins, a head start and tougher candles. The first blessing on each path is open. ${Tap()} one to read it.`},
- {id:'offer',when:()=>atAltar()&&!$('offer').disabled,at:()=>rectOf($('offer')),by:()=>rectOf(isPhone&&!isLand?$('rite'):$('offer')),side:()=>isPhone&&!isLand?'top':'left',t:'Offer your souls',b:()=>`This takes the blessing you picked and wakes the next one on its path.`},
- {id:'seals',when:()=>atAltar()&&P.seal<5&&!!P.tut.offer,at:()=>rectOf($('tree').querySelector('.shut .wax')),side:'top',t:'Break the seals',b:()=>`Each seal shows how many souls it takes. Every soul you ever earn counts, even spent ones. Finish tasks to break them.`}];
+ {id:'deeds',when:()=>modal=='ledscr',at:()=>rectOf(deedTab()),side:()=>isPhone?'bottom':'left',t:'Deeds raise your winnings',b:()=>`Each deed you complete adds 5% to all winnings.${P.deedOn?'':' They open with the dealer’s first bargain.'}`},
+ {id:'fate',when:()=>live()&&chk&&chk.learn&&chk.kind=='fate'&&!chk.hush,at:ringRect,side:ringSide,t:'Seize fate',b:()=>`${isTouch?'Tap':'Press Space'} when the light touches the gold. Gold pays ×3, its bright centre ×5.`},
+ {id:'curse',when:()=>live()&&chk&&chk.learn&&chk.kind=='curse'&&!chk.hush,at:ringRect,side:ringSide,t:'Break the curse',b:()=>`Hit the gold three times. The light turns around after each hit.`},
+ {id:'defy',when:()=>live()&&chk&&chk.learn&&chk.kind=='defy'&&!chk.hush,at:ringRect,side:ringSide,t:'Defy the house',b:()=>`The dealer is cheating. Hit the moving gold, or two candles go out.`},
+ {id:'goal',when:()=>atTable()&&!P.tut.roll,at:()=>rectOf($('goal')),side:()=>isPhone&&!isLand?'bottom':'right',t:'Ten 6s in a row wins',b:()=>`Roll the die. Each 6 lights a candle, any other number can blow them out.`,also:()=>{const p=stage.dieScreen(),k=isPhone?isLand?58:72:98;return[{left:p.x-k,right:p.x+k,top:p.y-k,bottom:p.y+k,width:k*2,height:k*2}]}},
+ {id:'roll',when:atTable,at:()=>rectOf($('roll')),side:()=>isPhone?'top':'left',t:'Now roll the die',b:()=>`Every roll pays you. ${isTouch?'Tap Roll or the table.':'Click Roll or hold Space.'}`,also:()=>[rectOf($('goal'))]},
+ {id:'market',when:()=>live()&&!chk&&!!cheapest(),at:()=>rectOf(isPhone&&!shopOpen?$('shopbtn'):cheapest()),side:()=>isPhone?shopOpen?'bottom':'top':'left',t:'Your first upgrade',b:()=>isPhone&&!shopOpen?'You can afford something. Open the market.':`${Tap()} anything that glows to buy it.`},
+ {id:'tasks',when:()=>atTable()&&!shopOpen&&!!P.pact&&s.rolls>=20,at:()=>rectOf(isPhone&&!isLand&&document.querySelector('.joblist')||$('jobs')),side:()=>isPhone&&!isLand?document.querySelector('.joblist')?'top':'bottom':'right',t:'Tasks pay souls',b:()=>`Finish one to earn the souls beside it.`},
+ {id:'deal',when:()=>atTable()&&!shopOpen&&!$('deal').hidden,at:()=>rectOf($('deal')),side:'left',t:'The dealer’s bargain',b:()=>`Pick one of three offers. Each gives something and takes something.`},
+ {id:'altar',when:()=>atTable()&&!shopOpen&&!!P.pact&&!!P.tut.tasks&&offers().length>0,at:()=>rectOf($('altarbtn')),side:()=>isPhone?'bottom':'top',t:'The altar calls',b:()=>`Spend souls here on blessings that last forever.`},
+ {id:'paths',when:atAltar,at:nodesRect,side:'top',t:'Three paths',b:()=>`Flame pays more. Fate brings faster rolls and more 6s. Grave gives coins and tougher candles. ${Tap()} one to read it.`},
+ {id:'offer',when:()=>atAltar()&&!$('offer').disabled,at:()=>rectOf($('offer')),by:()=>rectOf(isPhone&&!isLand?$('rite'):$('offer')),side:()=>isPhone&&!isLand?'top':'left',t:'Offer your souls',b:()=>`Buy the blessing you picked. It opens the next one on its path.`},
+ {id:'seals',when:()=>atAltar()&&P.seal<5&&!!P.tut.offer,at:()=>rectOf($('tree').querySelector('.shut .wax')),side:'top',t:'Break the seals',b:()=>`Earn this many souls to break it. Spent souls count too.`}];
 // while the guide talks everything but its subject goes dark. The table is never covered while a die can roll on it:
 // only the first lesson, before any roll, puts out every other light
 const tableRect=()=>({left:-40,right:isPhone?innerWidth+40:playW()-2,top:-40,bottom:innerHeight+40,width:1,height:1}),meet=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
@@ -3690,7 +3729,7 @@ function dimPlace(r,round,also){const e=$('dim'),W=innerWidth,H=innerHeight;let 
  const hole=o=>{const p=round?26:9,l=Math.max(-20,o.left-p),t=Math.max(-20,o.top-p),R=o.right+p,b=o.bottom+p,q=Math.min(round?1e3:18,(R-l)/2,(b-t)/2),a=`A${q} ${q} 0 0 1`;return `M${l+q} ${t}H${R-q}${a} ${R} ${t+q}V${b-q}${a} ${R-q} ${b}H${l+q}${a} ${l} ${b-q}V${t+q}${a} ${l+q} ${t}Z`};
  const d=`path(evenodd,"M0 0H${W}V${H}H0Z${all.map(hole).join('')}")`;if(e.d!==d){e.d=d;e.style.clipPath=d}e.classList.add('show')}
 const dimOff=()=>$('dim').classList.remove('show');
-let tutNow=null,tutAt=0;
+let tutNow=null,tutAt=0,tutHold=0;
 const COACH={fate:'eye',curse:'hexeye',defy:'nerve',goal:'tallow',roll:'luck',market:'greed',tasks:'contract',deal:'marked',deeds:'crit',altar:'soul',paths:'master',offer:'soul',seals:'contract'};
 const learnt=id=>{if(!P.tut[id]){P.tut[id]=1;saveDice()}},guided=id=>!P.tut.done&&!P.tut[id];
 function coachPlace(){const c=$('coach'),r=tutNow.at(),b=tutNow.by?tutNow.by():r,W=innerWidth,H=innerHeight;if(!r||!r.width){dimOff();c.classList.remove('show');$('cring').classList.remove('show');return}
@@ -3699,8 +3738,8 @@ function coachPlace(){const c=$('coach'),r=tutNow.at(),b=tutNow.by?tutNow.by():r
  const x=clamp(side=='left'?b.left-g-w:side=='right'?b.right+g:cx-w/2,8,Math.max(8,W-w-8)),y=clamp(side=='top'?b.top-g-h:side=='bottom'?b.bottom+g:cy-h/2,8,Math.max(8,H-h-8));
  c.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;c.dataset.side=side;c.style.setProperty('--ax',clamp(cx-x,20,w-20)+'px');c.style.setProperty('--ay',clamp(cy-y,20,h-20)+'px');dimPlace(r,tutNow.at==ringRect,tutNow.also?tutNow.also():[]);
  const o=$('cring'),big=tutNow.at==ringRect;o.style.cssText=`left:${r.left-6}px;top:${r.top-6}px;width:${r.width+12}px;height:${r.height+12}px`;o.classList.toggle('show',!big);c.classList.add('show')}
-function coach(dt){if((tutAt-=dt)>0)return;tutAt=.1;
- const n=modal!='ledscr'&&(P.tut.done||!on||cine||dieUp||modal&&modal!='altarscr')?null:TUT.find(t=>!P.tut[t.id]&&(!P.tut.done||t.id=='deeds')&&t.when());
+function coach(dt){if(tutHold>0&&live())tutHold-=dt;if((tutAt-=dt)>0)return;tutAt=.1;
+ const n=modal!='ledscr'&&(P.tut.done||tutHold>0||!on||cine||dieUp||modal&&modal!='altarscr')?null:TUT.find(t=>!P.tut[t.id]&&(!P.tut.done||t.id=='deeds')&&t.when());
  if(!n){if(tutNow){tutNow=null;coach.id='';$('goal').classList.remove('demo');dimOff();$('coach').classList.remove('show');$('cring').classList.remove('show');body.classList.remove('coached')}return}
  const words=n.b();if(tutNow!=n||n.w!==words){if(tutNow!=n)sfx.cardFlip(1);tutNow=n;n.w=words;n.from=s.rolls;if(n.id!=coach.id){coach.id=n.id;const c=$('coach'),k=TUT.filter(t=>P.tut[t.id]).length;$('cico').innerHTML=ART.icon(COACH[n.id]||'eye');$('cstep').innerHTML=`Lesson ${k+1}<u><s style="--k:${(k+1)/TUT.length}"></s></u>`;c.classList.toggle('hexed',n.id=='curse');c.classList.remove('cin');void c.offsetWidth;c.classList.add('cin')}$('ctitle').textContent=n.t;$('ctext').textContent=words;body.classList.add('coached')}
  // the first lesson is over once the player has clearly got the hang of it
@@ -3710,7 +3749,7 @@ $('cgot').onclick=()=>{sfx.click();if(!tutNow)return;if(chk&&chk.learn)chk.hush=
 $('cskip').onclick=()=>{sfx.click();P.tut.done=1;if(modal=='ledscr')P.tut.deeds=1;saveDice();if(chk&&chk.learn){chk.learn=0;chk.sp/=.28;chk.life=chk.t+3.4}if(on)jobUi();tutAt=0;$('cskip').blur()};
 $('tutor').onclick=()=>{P.tut={};P.rb=0;P.hx=0;saveDice();sfx.click();closeModal();if(!on)toast('The guide returns at the table')};
 let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();save();held=false;if(bus&&isTouch)bus.ac.suspend();if(quiet)quiet.pause()}else if(hid){if(bus)bus.ac.resume();prev=performance.now();if(on&&!cine&&!modal)away((Date.now()-hid)/1000);hid=0}});
-function act(){if(modal||!on||cine)return;initAudio();if(tutNow&&tutNow.id=='goal'){held=false;wait=.3;$('cgot').click();return}chk?judge(true):roll()}
+function act(){if(modal||!on||cine)return;initAudio();if(tutHold>0&&guided('goal')&&!P.tut.roll)return;if(tutNow&&tutNow.id=='goal'){held=false;wait=.3;$('cgot').click();return}chk?judge(true):roll()}
 function take(){coinOn=false;stage.showCoin(false);const g=D.tithe(s);s.money+=g;s.total+=g;s.tithes=(s.tithes|0)+1;gainSouls(1);banner('Tithe taken','+'+fmt(g),3);sfx.coinTake();stage.fx('coins',.6);flash('#ffd23a',.25);line('lose','angry',false);ui()}
 $('stage').addEventListener('pointerdown',e=>{if(!live())return;if(shopOpen&&!chk)return shutShop();if(coinOn&&!chk&&stage.hitCoin(e.clientX,e.clientY))return take();act()});
 $('roll').onclick=()=>{act();$('roll').blur()};
@@ -3725,7 +3764,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&
 const book=buildBook({D,ART,$,mini,fmt,clock,get:()=>s,pers:()=>P,sound:()=>sfx.page(),deny:()=>sfx.denied()});
 function openLog(k){if(modal||cine&&on||chk)return;initAudio();book.open(k);sfx.page();openModal('ledscr')}
 {let t=0,skip=false;const b=$('ledgerbtn'),stop=()=>clearTimeout(t);
-b.addEventListener('pointerdown',()=>{stop();skip=false;t=setTimeout(()=>{if(!live())return;skip=true;for(const u of D.UPGRADES)s.L[u.k]=u.max;for(const a of D.ALTAR)P.altar[a.id]=a.max;P.got=Math.max(P.got,D.SEALS[4]);P.pact=1;s.jobs=s.jobs.filter(j=>j.id!='pact');checkDice();saveDice();syncStage();ui();altarMark();save();sfx.sold()},15000)});
+b.addEventListener('pointerdown',()=>{stop();skip=false;t=setTimeout(()=>{if(!live())return;skip=true;for(const u of D.UPGRADES)s.L[u.k]=u.max;for(const a of D.ALTAR)P.altar[a.id]=a.max;P.got=Math.max(P.got,D.SEALS[4]);P.pact=1;s.jobs=s.jobs.filter(j=>j.id!='pact');checkDice();P.deedOn=1;hxAsk=true;saveDice();syncStage();ui();altarMark();save();sfx.sold()},15000)});
 for(const e of['pointerup','pointercancel','pointerleave'])b.addEventListener(e,stop);b.addEventListener('contextmenu',e=>e.preventDefault());
 b.onclick=()=>{b.blur();if(skip){skip=false;return}openLog('run')}}
 for(const i of['ledgerbtn','menubtn','how','tset'])$(i).onpointerenter=()=>sfx.hover();
@@ -3742,9 +3781,9 @@ addEventListener('keydown',e=>{
  if(e.altKey&&!e.ctrlKey&&!e.metaKey&&/^(Digit|Numpad)[1-467]$/.test(e.code)){e.preventDefault();if(!live())return;
   const n=e.code.slice(-1);if(n=='2'){rbDue=2;return}if(n=='7'){goalCard();return}
   if(n=='3'){if(s.curse)return toast('Already cursed','One at a time');if(!P.hx){hxNow=true;return}hxStrike();return}
-  if(n=='4'){gainSouls(500);ui();return}
+  if(n=='4'){P.pact=1;s.jobs=s.jobs.filter(j=>j.id!='pact');gainSouls(500);ui();return}
   if(n=='1'){if(bound())toast('One bargain at a time','Finish the one you signed first');else if(D.dealDue(s))openDeal();else{s.sinceDeal=1e4;s.seen.deal=1;ui()}}
-  else{for(const u of D.UPGRADES)s.L[u.k]=u.max;auto=true;sfx.sold();checkDice();syncStage();ui();save()}return}
+  else{for(const u of D.UPGRADES)s.L[u.k]=u.max;auto=true;hxAsk=true;sfx.sold();checkDice();syncStage();ui();save()}return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.code=='KeyM'){opt.mute=!opt.mute;volumes();saveOpt();soundUi();toast(opt.mute?'Sound off':'Sound on');return}
  if(modal=='dealscr'&&/^(Digit|Numpad)[123]$/.test(e.code)){const c=$('dealcards').children[+e.code.slice(-1)-1];if(c)c.click();return}
