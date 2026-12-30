@@ -848,6 +848,7 @@ html:not(.phone) #goalcard>b{font-size:clamp(22px,2.5vw,33px);white-space:nowrap
 #pactip{position:fixed;z-index:12;left:0;top:0;width:min(318px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:hidden;display:grid;gap:10px;padding:13px 16px 13px 13px;pointer-events:none;opacity:0;visibility:hidden;scale:.94;transition:opacity .16s,scale .22s cubic-bezier(.2,1.5,.4,1),visibility .16s;border-radius:5px 20px 5px 20px;background:var(--weave),radial-gradient(ellipse 70% 110% at 30px 40px,#8a1c28,#0000 75%),linear-gradient(120deg,#48101a,#17060b 75%);box-shadow:0 0 0 1.5px #14040a,0 0 0 3.5px #e6b85a,0 0 0 5px #14040a,0 14px 34px #000d,0 0 34px #ff7a1a44}#pactip.show{opacity:1;visibility:visible;scale:1}
 #pactip h4{margin:0 0 -3px;font:400 18px/1 'Limelight',serif;color:#ffd97a}#pactip .pt{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:start}#pactip i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#a02632,#3a0810 75%);box-shadow:0 0 0 1.5px #14040a,0 0 0 3px #d9a648}#pactip svg{width:31px;height:31px;display:block}#pactip b{display:block;font:400 18px/1.05 'Limelight',serif;color:#ffe9ae}#pactip p{margin:3px 0 0;font-size:16px;line-height:1.1;color:#f0dfc0}#pactip .g{color:#a8f0a0}#pactip .b{color:#ff9a8a}#pactip em{display:block;margin-top:4px;font:700 14.5px/1 'Cormorant SC',serif;color:#ffd06a}#pactip .pt:nth-of-type(n+4) i{width:30px;height:30px;margin:0 7px}#pactip .pt:nth-of-type(n+4) svg{width:21px;height:21px}
 .phone #fbar{margin-top:0}.land #hud>#omen,.land #hud>#hxchip{grid-column:1;grid-row:auto}.land #hud:has(>#omen:not([hidden]),>#hxchip:not([hidden])) #boons{grid-row:1/6}.land #omen{width:190px;margin:0 0 4px}.land #fbar{height:auto}
+.hxagain{display:block;margin:14px auto 0;padding:9px 20px 10px;border:0;cursor:pointer;font:400 18px/1 'Limelight',serif;color:#f6e6ff;background:linear-gradient(#7a34b8,#3a1068);border-radius:3px 12px 3px 12px;box-shadow:0 0 0 1.5px #1a0430,0 0 0 3px #d9a648,0 4px 10px #0006}.hxagain:hover{filter:brightness(1.2)}.hxagain:focus-visible{outline:3px solid #ffd97a;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -2914,7 +2915,7 @@ function buildBook({D,ART,$,mini,fmt,clock,get,pers,sound,deny}){
   +step(1,'Roll',(isTouch?'Tap Roll, or tap the table.':'Tap, or hold <kbd>Space</kbd> to keep rolling.')+' Money buys upgrades.',`<div class="tum">${`<svg viewBox="-22 -24 44 50">${ART.cube(0,0,1)}</svg>`}</div>`)
   +step(2,'Repeat','The same face again builds a combo that pays more each time.',`<div class="trio">${[0,1,2].map(i=>mini(5).replace('<svg ',`<svg style="--i:${i}" `)).join('')}</div><b>Combo</b>`)
   +step(3,'Seize fate','Press when the ember crosses the gold. The bright centre pays most.',orb)
-  +step(4,'Defy the house','At 3, 6 and 9 candles he cheats. Strike the gold, or lose two candles and slow down for 7 seconds.',`<div class="cheat">${ART.devil('14 0 172 190')}</div>`)+'</ol>',
+  +step(4,'Defy the house','At 3, 6 and 9 candles he cheats. The gold moves, faster each time, and at 9 it is half as big. Miss and you lose two candles and slow down for 7 seconds.',`<div class="cheat">${ART.devil('14 0 172 190')}</div>`)+'</ol>',
   head('More ways to win','luck')+'<div class="tls">'
   +tile('wax','Candlelight','Every lit candle adds 5% to all winnings. Black Wax can keep them lit when you miss.')+tile('caller','Bone Whisperer','Now and then you may guess the next roll. Be right and the die lands on your number again.')
   +tile('hands','Infernal Hands','Every five rolls pay out like a poker hand.')
@@ -2938,7 +2939,7 @@ function buildBook({D,ART,$,mini,fmt,clock,get,pers,sound,deny}){
   +'</div><h3>Cash in your hand</h3><div class="cash">'+[[17,2],[18,3],[19,4],[20,6]].map(([a,b])=>`<span>${a}<em>+${b}${ART.rune('soul')}</em></span>`).join('')+`<span class="top">21<em>+10${ART.rune('soul')}</em><small>and an Ace</small></span><span class="bust">22+<small>hand lost</small></span></div><p>An Ace buys one extra mark when you descend. Your hand and your Aces outlive every run.</p>`]],
  ['curses','Curses','hexeye','#5a2a9a','#220a44',(s,P)=>[
   head('Curses','hexeye',s.wards+' broken')+'<p class="lead">Your fire woke it. It has been watching you ever since.</p><div class="bfact hx"><div><b>'+Math.round((D.OMEN[0]+D.OMEN[1])/2)+' rolls</b>or so until the eye opens</div><div><b>'+D.SPELL[0]+' to '+D.SPELL[D.SPELL.length-1]+'</b>rolls a curse lasts</div></div><div class="rule21">'
-  +[['hexeye','Watch the eye','It opens a little with every roll. When it is wide awake, a curse strikes.'],['eye','Strike three times','Three hits on the gold in a row break the curse and earn a soul. The light turns around after each one.'],['soul','Or pay him',`Miss, and a curse lands on you. ${D.liftCost(s)} souls lift it at once.`]].map(([i,a,b])=>`<div>${ic(i)}<span><b>${a}</b>${b}</span></div>`).join('')+'</div><h3>This run</h3>'+kv('Curses broken',s.wards)+kv('Curses suffered',s.falls),
+  +[['hexeye','Watch the eye','It opens a little with every roll. When it is wide awake, a curse strikes.'],['eye','Strike three times','Three hits on the gold in a row break the curse and earn a soul. The light turns around after each one.'],['soul','Or pay him',`Miss, and a curse lands on you. ${D.liftCost(s)} souls lift it at once.`]].map(([i,a,b])=>`<div>${ic(i)}<span><b>${a}</b>${b}</span></div>`).join('')+'</div><h3>This run</h3>'+kv('Curses broken',s.wards)+kv('Curses suffered',s.falls)+'<button type="button" class="hxagain">Show how curses work</button>',
   head('His six curses','chain')+D.CURSES.map(c=>{const n=P.hexed&&P.hexed[c.id]|0,now=s.curse&&s.curse.id==c.id;return `<div class="hxrow${now?' now':''}"><span class="hxc">${ic(c.id)}</span><div><b>${c.name}${now?`<em>${s.curse.left} left</em>`:n?`<em>Met ${n>1?n+' times':'once'}</em>`:''}</b><p>${c.desc}</p><small>${c.say}</small></div></div>`}).join('')]],
  ['deals','Deals','marked','#4a1a2a','#1c060e',(s,P)=>{const tag={common:'Common',uncommon:'Uncommon',rare:'Rare',legendary:'Legendary'},row=d=>{const k=P.signed.includes(d.id);return `<div class="bg ${d.rarity}${k?'':' shut'}">${ic(d.id)}<b>${d.name}<em>${tag[d.rarity]}</em></b><p>${k?`<span class="up">${d.boon}</span> <span class="dn">${d.price}</span> ${d.rolls?d.rolls+' rolls.':d.instant?'At once.':''}`:'Sign it once to reveal its terms'}</p></div>`},half=Math.ceil(D.DEALS.length/2)-2,n=D.dealNeed(s),tied=s.boons.some(b=>b.left>0&&b.left<1e6);
   return[head('Bargains','marked',P.signed.length+' of '+D.DEALS.length+' signed')+kv('He offers every',n+' rolls')+kv('Next offer',tied?'10 rolls or more after this one ends':s.sinceDeal>=n?'waiting now':'in '+(n-s.sinceDeal)+' rolls')+'<h3>His offers</h3>'+LIST.slice(0,half).map(row).join(''),head('More bargains','loan')+LIST.slice(half).map(row).join('')]}],
@@ -2997,7 +2998,7 @@ try{const d=JSON.parse(localStorage.getItem(DICEKEY));if(d){const whole=v=>Math.
  if(Array.isArray(d.bj))P.bj=d.bj.filter(c=>Array.isArray(c)&&/^([2-9]|10|[AJQK])$/.test(c[0])&&/^(hearts|diamonds|spades|clubs)$/.test(c[1])).slice(0,12);P.ace=clamp(d.ace|0,0,3);if(Array.isArray(d.signed))P.signed=D.DEALS.map(x=>x.id).filter(i=>d.signed.includes(i));
  for(const a of D.ALTAR){const l=clamp(d.altar&&d.altar[a.id]|0,0,a.max);if(l)P.altar[a.id]=l;for(let i=0;i<l;i++)spent+=a.cost(i)}
  P.got=Math.max(whole(d.got),P.souls+spent);P.seal=clamp(d.seal|0,1,D.sealsOpen(P.got));if(Array.isArray(d.deeds))P.deeds=D.ACH.map(a=>a.id).filter(i=>d.deeds.includes(i));if(Array.isArray(d.offers))P.offers=d.offers.filter(i=>D.ALTAR.some(a=>a.id==i));
- P.own=D.DICE.map(x=>x.id).filter(i=>(d.own||[]).includes(i));P.unseen=(d.unseen||[]).filter(i=>P.own.includes(i));P.wins=Math.max(P.wins,d.wins|0);P.rb=d.rb|0;P.hx=d.hx|0;P.hexed=d.hexed&&typeof d.hexed=='object'?d.hexed:{};P.pact=+!!(d.pact===undefined?P.got||d.wins:d.pact);if(d.tut&&typeof d.tut=='object')P.tut=d.tut;else if(P.wins)P.tut={done:1};if(P.own.includes(d.sel))P.sel=d.sel}}catch(e){}
+ P.own=D.DICE.map(x=>x.id).filter(i=>(d.own||[]).includes(i));P.unseen=(d.unseen||[]).filter(i=>P.own.includes(i));P.wins=Math.max(P.wins,d.wins|0);P.rb=d.rb|0;P.hx=d.hx==2?2:0;P.hexed=d.hexed&&typeof d.hexed=='object'?d.hexed:{};P.pact=+!!(d.pact===undefined?P.got||d.wins:d.pact);if(d.tut&&typeof d.tut=='object')P.tut=d.tut;else if(P.wins)P.tut={done:1};if(P.own.includes(d.sel))P.sel=d.sel}}catch(e){}
 const saveDice=()=>{if(!noSave)try{localStorage.setItem(DICEKEY,JSON.stringify(P))}catch(e){}};
 // a save from before the altar is paid for the deeds and wins it already has
 if(!P.deeds){P.deeds=D.ACH.map(a=>a.id).filter(i=>s.ach.includes(i));const n=3*P.deeds.length+20*P.wins;P.souls+=n;P.got+=n;if(n)saveDice()}
@@ -3386,14 +3387,17 @@ function roll(){
  if(D.checkDue(s)&&!s.haunt.ask){s.sinceCheck=0;return check('fate')}
  launch(D.pickFace(s,Math.random),D.rollTime(s,frz>0)*(hex>0?D.HEX.slow:1));
 }
+// how fast the gold moves at 3, 6 and 9 candles, in radians a second. Below zero it runs against the light
+const DRIFT=[.42,-.84,-1.26];
 function check(kind,gate=0){
  const c=D.checkSpec(s,kind),k=kind=='defy'?1+.18*Math.min(5,s.defyFails):1;
- chk={kind,gate,t:0,a:Math.random()*6.283,at:Math.random()*6.283,w:Math.min(c.zone*k,3),p:Math.min(c.perfect*k,1.5),sp:c.speed,life:c.time,dir:kind=='defy'&&gate>3?-1:1,sway:kind=='defy'?gate/9*.55:0};
- if(guided(kind)){shutShop();Object.assign(chk,{learn:1,sp:chk.sp*.28,life:1e9,sway:0,w:Math.max(chk.w,.8),p:Math.max(chk.p,.27)})}
- chk.at=chk.a+chk.dir*(2.4+Math.random()*2.4);chk.base=chk.at;
+ chk={kind,gate,t:0,a:Math.random()*6.283,at:Math.random()*6.283,w:Math.min(c.zone*k,3),p:Math.min(c.perfect*k,1.5),sp:c.speed,life:c.time,dir:kind=='defy'&&gate>3?-1:1,drift:0};
+ if(kind=='defy'){const n=D.gates(s).indexOf(gate);chk.drift=chk.dir*DRIFT[n];if(n==2){chk.w*=.5;chk.p*=.5}}
+ if(guided(kind)){shutShop();Object.assign(chk,{learn:1,sp:chk.sp*.28,life:1e9,drift:chk.drift*.28,w:Math.max(chk.w,.8),p:Math.max(chk.p,.27)})}
+ chk.at=chk.a+chk.dir*(2.4+Math.random()*2.4);
  $('check').hidden=false;stage.hover(true);beat=0;
  if(kind=='curse'){hxNow=false;chk.step=0;shutShop();sfx.defy();sfx.demonLaugh();setScene('defy');stage.rage(4);flash('#7a2ae0',.35);hxUi();return banner('A curse strikes','Hit the gold three times to break it',4,'hexb')}
- if(kind=='defy'){sfx.defy();music.streak(s.candles);setScene('defy');banner('Defy the house','The dealer is cheating. Strike the gold.',4,true);line('defy','angry')}
+ if(kind=='defy'){sfx.defy();music.streak(s.candles);setScene('defy');banner('Defy the house',['The dealer is cheating. The gold drifts.','He cheats harder. The gold runs at you.','Half the gold, and it runs even faster.'][D.gates(s).indexOf(gate)],4,true);line('defy','angry')}
  else{sfx.checkStart();music.duck(.6,1.6);banner('Seize fate',isTouch?'Tap on the gold':'Press Space on the gold',3)}
 }
 function judge(press){
@@ -3476,15 +3480,23 @@ $('oeye').innerHTML=hexEye();
  $('hxd2').innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="none" stroke="#7a3ac0" stroke-width="12"/><circle cx="50" cy="50" r="34" fill="none" stroke="#120420" stroke-width="9"/>${[0,-120,60].map((a,i)=>`<path class="z z${i}" d="${arc(a,17)}" fill="none" stroke="#e8a020" stroke-width="8"/>`).join('')}<g class="sp"><circle cx="84" cy="50" r="10" fill="url(#dGlow)"/><circle cx="84" cy="50" r="5" fill="#f6e0ff" stroke="#a040ff" stroke-width="2"/></g>${[0,1,2].map(i=>`<path class="q q${i}" d="M${36+i*14} 43L${41+i*14} 50L${36+i*14} 57L${31+i*14} 50Z" fill="#2a1040" stroke="#d9a441" stroke-width="1.500"/>`).join('')}</svg>`;
  $('hxd3').innerHTML=`<span class="hxc">${hexIcon('thief')}</span><span class="pay">${soulIc}</span>`}
 let hxWait=0,hxNow=false;const hxOn=()=>P.hx>0,hxDue=()=>hxOn()&&!s.curse&&s.omen>=s.omenAt&&(frz<=0||hxNow);
-// the introduction comes when the first Hellfire has burned out
-function hxClock(dt){if(P.hx||!s.frenzies)return false;if(frz>0){hxWait=1.5;return false}if((hxWait-=dt)>0||!rbCalm()||rbDue)return false;sfx.dealOpen();sfx.demonLaugh();stage.mood('angry',4);line('hex','offer');openModal('hxintro');return true}
-$('hxgot').onclick=()=>{if(modal!='hxintro')return;P.hx=1;s.omen=0;s.omenAt=D.omenAt();saveDice();sfx.dealTake();closeModal();ui();save();wait=Math.max(wait,.4)};
+// the introduction opens the moment the first Hellfire is over: rolls hold, the market shuts, nothing else goes first.
+// With every upgrade a new Hellfire can start at once, so the second one counts as the end of the first
+let hxOwed=0;
+function hxClock(dt){if(P.hx||!(s.frenzies||s.curse||hxNow)){hxOwed=0;return false}
+ if(!hxOwed){if(frz>0&&s.frenzies<2&&!hxNow)return false;hxOwed=.01}
+ if(rolling||chk)return false;hxOwed+=dt;if(hxOwed<.7||bw&&hxOwed<4)return true;
+ hxOwed=0;shutShop();sfx.dealOpen();sfx.demonLaugh();stage.mood('angry',4);line('hex','offer');hxOpen('Curses unlocked');return true}
+function hxOpen(t){$('hxit').textContent=t;openModal('hxintro')}
+const hxStrike=()=>{s.omen=s.omenAt;hxNow=true;sfx.heartbeat(1);ui();later(1,()=>{if(live()&&!rolling&&!chk&&hxDue())roll()})};
+$('hxgot').onclick=()=>{if(modal!='hxintro')return;const first=!P.hx;if(first){P.hx=2;s.omen=0;s.omenAt=D.omenAt();saveDice()}sfx.dealTake();closeModal();ui();save();wait=Math.max(wait,.4);if(first&&hxNow)hxStrike()};
+document.addEventListener('click',e=>{if(modal=='ledscr'&&e.target.closest('.hxagain')){closeModal();sfx.dealOpen();hxOpen('Curses')}});
 function hxUi(){const o=$('omen'),c=s.curse,live=hxOn()&&!s.won,k=clamp(s.omen/s.omenAt,0,1),box=$('hxchip');o.hidden=!live||!!c;box.hidden=!live||!c;body.classList.toggle('cursed',live&&!!c&&on);
  if(!o.hidden){o.style.setProperty('--k',k.toFixed(3));o.classList.toggle('near',k>.8);o.classList.toggle('full',k>=1);const t=k>=1?'It strikes':k>.8?'It sees you':k>.4?'The eye stirs':'The eye sleeps',e=o.querySelector('em');if(e.textContent!=t)e.textContent=t;o.title='When it is full, the dealer curses you'}
  if(!box.hidden){const d=curseOf(c.id),n=D.liftCost(s),b=$('hxlift');if(box.c!=c.id){box.c=c.id;box.querySelector('.hxc').innerHTML=hexIcon(c.id);box.querySelector('b').textContent=d.name;box.querySelector('small').textContent=d.desc}
   box.querySelector('s').style.transform=`scaleX(${c.left/c.of})`;box.classList.toggle('low',c.left<=5);const h=`Lift<span>${n}${soulIc}</span>`;if(b.h!=h){b.h=h;b.innerHTML=h}b.disabled=P.souls<n;b.title=`Pay ${many(n)} to lift it now [X]. ${many3(c.left)} left`}}
 // one hit of three: the light turns around and the gold jumps
-function hxStep(c,perfect){c.step++;c.dir=-c.dir;c.t=.08;c.sp*=c.learn?1:1.08;c.at=c.base=c.a+c.dir*(2.1+Math.random()*2.3);sfx.hit(perfect);stage.fx('shock',.45+c.step*.2);flash('#a060ff',.25);banner(c.step==1?'One':'Two',c.step==1?'Two more':'One more',4,'hexb')}
+function hxStep(c,perfect){c.step++;c.dir=-c.dir;c.t=.08;c.sp*=c.learn?1:1.08;c.at=c.a+c.dir*(2.1+Math.random()*2.3);sfx.hit(perfect);stage.fx('shock',.45+c.step*.2);flash('#a060ff',.25);banner(c.step==1?'One':'Two',c.step==1?'Two more':'One more',4,'hexb')}
 function hxWard(){s.wards++;gainSouls(1);sfx.hit(true);sfx.seal();sfx.hexOff();stage.fx('shock',1);stage.fx('coins',.5);flash('#c08aff',.5);banner('Curse broken','The eye shuts, and you take a soul',5,'hexb');line('ward','shock');ui()}
 function hxFall(){const c=s.curse=D.drawCurse(s),d=curseOf(c.id),e=$('hxcard');s.lastCurse=c.id;s.falls++;P.hexed[c.id]=(P.hexed[c.id]|0)+1;saveDice();sfx.hexOn();sfx.laugh();stage.mood('laugh',2.4);stage.horns(4);flash('#5a14b8',.6);if(!opt.calm)stage.fx('shake',.35);line('hex','laugh');
  e.querySelector('.hxc').innerHTML=hexIcon(c.id);e.querySelector('b').textContent=d.name;e.querySelector('p').textContent=d.desc;e.querySelector('em').textContent=`${many3(c.left)}, or ${many(D.liftCost(s))} to lift it`;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('show'),4200);ui();save()}
@@ -3616,7 +3628,7 @@ $('leave').onclick=()=>{save();location.reload()};
 
 // flow
 function play(){
- uncurse(true);rb=null;rbDue=0;rbWait=2.6;cine=false;on=true;rolling=false;chk=null;$('check').hidden=true;frz=0;gold=false;auto=!!s.L.dealer;wait=1.7;coinT=40*(1-.08*D.altar(s,'plate'));shown=s.money;$('money').textContent=fmt(shown);fresh=false;
+ uncurse(true);rb=null;rbDue=0;rbWait=2.6;cine=false;on=true;rolling=false;chk=null;hxNow=false;hxOwed=0;$('check').hidden=true;frz=0;gold=false;auto=!!s.L.dealer;wait=1.7;coinT=40*(1-.08*D.altar(s,'plate'));shown=s.money;$('money').textContent=fmt(shown);fresh=false;
  $('title').classList.remove('show');body.className='playing';stage.title(false);syncStage();stage.setSign('?','Place your bet',s.faced.slice(-6));scene='play';music.scene('play');if(!s.rolls&&!guided('roll'))dieQ.push({id:s.die,head:'Selected die',sub:dieOf(s.die).id=='std'?'No tricks. No curses.':dieOf(s.die).boon,foot:P.own.length?(isTouch?'Tap Dice':'Press C')+' to swap it now, free of charge':'Eleven other dice are hidden here'});handHint();ui();resize();reveal(2);if(P.moved){const n=P.moved;P.moved=0;saveDice();later(3,()=>toast('The altar was rebuilt',`${many(n)} returned to you. Spend them again`))}sfx.demonLaugh();stage.mood('laugh',2);
  if(s.rolls<1)later(2.2,()=>{line('greet','offer');if(!guided('roll'))goalCard()});else later(2.2,()=>{if(live())line('greet','offer')});
 }
@@ -3660,7 +3672,7 @@ const TUT=[
  {id:'deeds',when:()=>modal=='ledscr',at:()=>rectOf(deedTab()),side:()=>isPhone?'bottom':'left',t:'Deeds raise your winnings',b:()=>`The Deeds page lists special feats. Each one you complete adds 5% to all your winnings, and pays 3 souls the first time. ${Tap()} the bookmark to see them all.`},
  {id:'fate',when:()=>live()&&chk&&chk.learn&&chk.kind=='fate'&&!chk.hush,at:ringRect,side:ringSide,t:'Seize fate',b:()=>`A light circles the die. ${isTouch?'Tap anywhere':'Click or press Space'} when it touches the gold. Gold pays ×3, the bright centre pays ×5. No rush, it keeps circling until you hit it.`},
  {id:'curse',when:()=>live()&&chk&&chk.learn&&chk.kind=='curse'&&!chk.hush,at:ringRect,side:ringSide,t:'Break the curse',b:()=>`Strike the gold three times in a row. The light turns around after every hit. This one waits for you. The next ones will not.`},
- {id:'defy',when:()=>live()&&chk&&chk.learn&&chk.kind=='defy'&&!chk.hush,at:ringRect,side:ringSide,t:'Defy the house',b:()=>`At 3, 6 and 9 candles the dealer cheats. Strike the gold to keep your candles and win big. This one waits for you. The next ones will not, and a miss snuffs two candles.`},
+ {id:'defy',when:()=>live()&&chk&&chk.learn&&chk.kind=='defy'&&!chk.hush,at:ringRect,side:ringSide,t:'Defy the house',b:()=>`At 3, 6 and 9 candles the dealer cheats. Strike the moving gold to keep your candles and win big. This one waits for you. The next ones are faster, and a miss snuffs two candles.`},
  {id:'goal',when:()=>atTable()&&!P.tut.roll,at:()=>rectOf($('goal')),side:()=>isPhone&&!isLand?'bottom':'right',t:'Roll ten 6s in a row to win',b:()=>`This is how you beat the house. Every 6 lights one candle. Any other face can blow them all out.`},
  {id:'roll',when:atTable,at:()=>rectOf($('roll')),side:()=>isPhone?'top':'left',t:'Now roll the die',b:()=>`Every face pays you, and higher faces pay more. ${isTouch?'Tap Roll, or tap the table.':'Click Roll, or hold Space to keep rolling.'}`,also:()=>[rectOf($('goal'))]},
  {id:'market',when:()=>live()&&!chk&&!!cheapest(),at:()=>rectOf(isPhone&&!shopOpen?$('shopbtn'):cheapest()),side:()=>isPhone?shopOpen?'bottom':'top':'left',t:'Your first upgrade',b:()=>isPhone&&!shopOpen?'You can afford something. Open the market.':`Anything that glows is yours to buy. ${Tap()} it to win more on every roll.`},
@@ -3729,7 +3741,7 @@ addEventListener('keydown',e=>{
  if(e.ctrlKey&&e.code=='KeyE'&&on){e.preventDefault();sfx.knock();return}
  if(e.altKey&&!e.ctrlKey&&!e.metaKey&&/^(Digit|Numpad)[1-467]$/.test(e.code)){e.preventDefault();if(!live())return;
   const n=e.code.slice(-1);if(n=='2'){rbDue=2;return}if(n=='7'){goalCard();return}
-  if(n=='3'){if(s.curse)return toast('Already cursed','One at a time');P.hx=1;saveDice();s.omen=s.omenAt;hxNow=true;sfx.heartbeat(1);ui();later(1,()=>{if(live()&&!rolling&&!chk&&hxDue())roll()});return}
+  if(n=='3'){if(s.curse)return toast('Already cursed','One at a time');if(!P.hx){hxNow=true;return}hxStrike();return}
   if(n=='4'){gainSouls(500);ui();return}
   if(n=='1'){if(bound())toast('One bargain at a time','Finish the one you signed first');else if(D.dealDue(s))openDeal();else{s.sinceDeal=1e4;s.seen.deal=1;ui()}}
   else{for(const u of D.UPGRADES)s.L[u.k]=u.max;auto=true;sfx.sold();checkDice();syncStage();ui();save()}return}
@@ -3758,6 +3770,7 @@ const trail=[];
 function drawCheck(){const x=CX,c=chk,evil=c.kind=='defy',hex=c.kind=='curse',R=122,arc=(a,b,w,col)=>{x.beginPath();x.arc(160,160,R,a,b);x.lineWidth=w;x.strokeStyle=col;x.stroke()};x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,320,320);
  x.globalAlpha=Math.min(1,c.t*6);arc(0,7,32,hex?'#6a2ac0':evil?'#7a0c14':'#8a6a2a');arc(0,7,28,'#0b0405e8');
  for(let i=0;i<60;i++){const a=i/60*6.2832,l=i%5?4:9;x.beginPath();x.moveTo(160+Math.cos(a)*(R-20),160+Math.sin(a)*(R-20));x.lineTo(160+Math.cos(a)*(R-20-l),160+Math.sin(a)*(R-20-l));x.lineWidth=1.5;x.strokeStyle=hex?'#c08affaa':evil?'#e0453a99':'#e6c46a99';x.stroke()}
+ if(c.drift){const v=Math.sign(c.drift),n=Math.abs(c.drift),e=c.at-v*c.w/2;for(let i=0;i<7;i++){const a=e-v*i*n*.07,b=a-v*n*.07;x.globalAlpha=(1-i/7)*.6*Math.min(1,c.t*6);arc(Math.min(a,b),Math.max(a,b),22-i*2,'#d9601c')}x.globalAlpha=Math.min(1,c.t*6)}
  x.shadowColor='#ffb52e';x.shadowBlur=14+8*Math.sin(c.t*9);arc(c.at-c.w/2,c.at+c.w/2,22,'#d9961c');x.shadowBlur=0;arc(c.at-c.p/2,c.at+c.p/2,22,'#fff6c8');
  for(let i=14;i--;){const a=c.a-c.dir*i*.045;x.globalAlpha=(1-i/14)*.7;x.beginPath();x.arc(160+Math.cos(a)*R,160+Math.sin(a)*R,12-i*.7,0,7);x.fillStyle=hex?i<4?'#e8c8ff':'#8a2aff':i<4?'#ffd27a':evil?'#ff1f2a':'#ff5a14';x.fill()}
  x.globalAlpha=1;x.shadowColor=hex?'#a040ff':'#ff4a00';x.shadowBlur=24;x.beginPath();x.arc(160+Math.cos(c.a)*R,160+Math.sin(c.a)*R,11,0,7);x.fillStyle='#fff0c0';x.fill();x.shadowBlur=0;
@@ -3778,14 +3791,14 @@ function tick(dt){
   s.time+=dt;wait-=dt;if(handT>0&&(handT-=dt)<=0)handHint();
   if(hex>0&&!chk){hex-=dt;hexBar();if(hex<=0)uncurse()}
   if(frz>0&&!chk&&(frz-=dt)<=0){frz=0;s.clean++;checkDice();sfx.frenzyEnd();baseScene();ui()}
-  if(rbClock(dt)||hxClock(dt)){}else if(!rolling&&wait<=0&&!shopOpen&&(held||auto||frz>0))roll();else if(!rolling&&wait<=0&&shopOpen&&auto)roll();
+  if(hxClock(dt)||rbClock(dt)){}else if(!rolling&&wait<=0&&!shopOpen&&(held||auto||frz>0))roll();else if(!rolling&&wait<=0&&shopOpen&&auto)roll();
   if(!coinOn&&(coinT-=dt)<=0){coinOn=true;coinLife=9;coinT=(55+Math.random()*35)*(1-.08*D.altar(s,'plate'));stage.showCoin(true);sfx.coinAppear();line('coin','offer');hint('coin',isTouch?'Tap the coin!':'Click the coin!')}
   if(coinOn&&(coinLife-=dt)<=0){coinOn=false;stage.showCoin(false)}
   if((idleT-=dt)<=0){idleT=38;line('idle','idle',false)}
   if((knockT-=dt)<=0){sfx.knock();knockT=420+Math.random()*300}
   if((saveT+=dt)>5){saveT=0;save()}if((uiT+=dt)>1){uiT=0;ui()}
   if(D.has(s,'frenzy'))drawFlame();
-  if(chk){const c=chk;c.t+=dt;if(c.no>0)c.no-=dt;c.a+=c.dir*c.sp*dt;if(c.sway)c.at=c.base+Math.sin(c.t*2.2)*c.sway;if((beat-=dt)<=0){beat=c.learn?1.15:c.kind=='defy'?.42:.6;sfx.heartbeat(c.kind=='defy'?1:.5)}drawCheck();if(c.t>c.life)judge(false)}
+  if(chk){const c=chk;c.t+=dt;if(c.no>0)c.no-=dt;c.a+=c.dir*c.sp*dt;c.at+=c.drift*dt;if((beat-=dt)<=0){beat=c.learn?1.15:c.kind=='defy'?.42:.6;sfx.heartbeat(c.kind=='defy'?1:.5)}drawCheck();if(c.t>c.life)judge(false)}
   else if(rolling&&(watch+=dt)>dieDur+1.2)land();
  }
  const m=s.money;if(shown!==m){shown=Math.abs(m-shown)<Math.max(.01,Math.abs(m)*.0008)?m:shown+(m-shown)*Math.min(1,dt*11);$('money').textContent=fmt(shown)}
