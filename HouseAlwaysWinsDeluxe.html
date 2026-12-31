@@ -904,6 +904,11 @@ background:radial-gradient(circle at 0 0,#0000 15px,var(--g) 15.5px 18px,#0000 1
 html:not(.phone) body.playing:has(#snd[data-k=off]) #toasts,html:not(.phone) body.playing:has(#snd[data-k=deaf]) #toasts{bottom:calc(176px + var(--sb))}
 @media(max-width:1180px){html:not(.phone) #hxlift{left:auto;right:calc(100% + 22px)}html:not(.phone) body.playing #snd span{display:none}html:not(.phone) body.playing #snd{padding:2px 7px}}
 .phone body.playing #snd span{display:none!important}.phone body.playing:has(#goalcard.show) #snd{visibility:hidden}
+/* ======== nothing animates on a screen nobody sees ======== */
+.screen:not(.show),.screen:not(.show) *,.screen:not(.show) ::before,.screen:not(.show) ::after,.screen:not(.show)::before,.screen:not(.show)::after,#bigwin:not(.show)::before,#coach:not(.show) *,#coach:not(.show) ::before,#coach:not(.show) ::after{animation-play-state:paused!important}
+/* smooth graphics: no effect that makes a phone blend or blur the whole table again each frame */
+.lite #heat,.lite #spook{mix-blend-mode:normal}.lite #dim{-webkit-backdrop-filter:none;backdrop-filter:none;background:#050102c4}
+.setnote{margin:-4px 0 10px;font-size:15px;line-height:1.15;color:var(--dim);text-align:left}
 /* ======== the Bone Whisperer: six little graves on one long bone ======== */
 #calls{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(6,40px);gap:0 5px;padding:0;justify-content:center}
 #calls button,#calls.ready button:not(:disabled){grid-row:1;position:relative;width:auto;height:42px;padding:5px 0 0;overflow:visible;border:1.5px solid #8a7a56;border-radius:20px 20px 4px 4px;background:linear-gradient(#12241ee6,#050d0aee);box-shadow:0 0 0 1.5px #04110d,inset 0 0 0 1.5px #04110d,0 3px 7px #0009;animation:none}
@@ -1003,7 +1008,8 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 <section class="screen veil" id="setscr"><div class="panel" style="max-width:540px"><div class="phead"><h2>Settings</h2></div><div class="pb">
  <label class="set">Music <input type="range" id="vmus" min="0" max="1" step=".05"></label>
  <label class="set">Sound effects <input type="range" id="vsfx" min="0" max="1" step=".05"></label>
- <label class="set">Graphics <select id="qual"><option value="auto">Automatic</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+ <label class="set">Graphics <select id="qual"><option value="auto">Automatic</option><option value="smooth">Smooth (best for phones)</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+ <p class="setnote">Smooth keeps the die fluid and draws the room behind it less often. Automatic picks it on phones.</p>
  <label class="set">Reduce flashing <input type="checkbox" id="calm"></label>
  <div class="row" style="margin:14px 0"><button id="full">Fullscreen</button><button id="how2">How to play</button><button id="tutor">Tutorial</button><button id="newrun">New run</button><button id="tomain">Main menu</button></div>
  <button data-close>Resume</button><div class="wipe"><button id="reset">Wipe save</button></div></div></div></section>
@@ -1513,7 +1519,7 @@ const PROPS=[null,
 ];
 const pageT=()=>canvasTex(128,176,x=>{x.fillStyle='#c9ab76';x.fillRect(0,0,128,176);x.fillStyle='#3a1c10';for(let i=0;i<13;i++)x.fillRect(16,20+i*11,60+(i*37)%38,3);x.fillStyle='#8a1410';x.fillRect(16,16,18,18)});
 const cardT=i=>canvasTex(150,210,x=>{x.fillStyle='#f4ead4';x.fillRect(0,0,150,210);x.fillStyle=i%2?'#a80f1c':'#160a0c';x.font='54px Limelight,serif';x.textAlign='center';x.fillText('A',32,56);x.font='92px serif';x.fillText('♠♥♣♦♠'[i],75,142)});
-const keeps=[];function setTheme(i){i=clamp(i|0,0,8);if(i==theme)return;theme=i;const t=THEMES[i];feltM.map.redraw(feltArt('',1));feltM.metalnessMap.redraw(feltArt('#fff',0));velvet.color.copy(C(t.velvet));wallM.color.copy(C(t.wall));waxM.color.copy(C(t.wax));rimBase.copy(C(t.rim));dressRoom(i);
+const keeps=[];function setTheme(i){i=clamp(i|0,0,8);if(i==theme)return;theme=i;const t=THEMES[i];feltM.map.redraw(feltArt('',1));feltM.metalnessMap.redraw(feltArt('#fff',0));velvet.color.copy(C(t.velvet));wallM.color.copy(C(t.wall));waxM.color.copy(C(t.wax));sorted=false;rimBase.copy(C(t.rim));dressRoom(i);
  if(PROPS[i]&&!keeps[i]){keeps[i]=[-1,1].map(s=>{const g=new T3.Group();g.position.set(s*1.0,.012,.17);g.rotation.y=s*-.35;g.scale.setScalar(1.25);PROPS[i](g);table.add(g);return g})}keeps.forEach((k,j)=>k&&k.forEach(g=>g.visible=j==i))}
 const rimBase=C(0xff3018);
 // chips and coins on the table
@@ -1866,12 +1872,13 @@ const mPre=pass(`uniform sampler2D t;uniform vec2 px;void main(){vec3 c=vec3(0.)
 const mDn=pass(`uniform sampler2D t;uniform vec2 px;void main(){vec3 c=texture2D(t,v).rgb*4.;c+=texture2D(t,v+px).rgb+texture2D(t,v-px).rgb+texture2D(t,v+px*vec2(1.,-1.)).rgb+texture2D(t,v+px*vec2(-1.,1.)).rgb;gl_FragColor=vec4(c/8.,1.);}`,{t:tx(null),px:px()});
 const mUp=pass(`uniform sampler2D t;uniform vec2 px;void main(){vec3 c=vec3(0.);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)c+=texture2D(t,v+vec2(x,y)*px).rgb*(x==0?2.:1.)*(y==0?2.:1.);gl_FragColor=vec4(c/16.*.85,1.);}`,{t:tx(null),px:px()},{blending:T3.CustomBlending,blendSrc:T3.OneFactor,blendDst:T3.OneFactor,transparent:true});
 const mRay=pass(`uniform sampler2D t;uniform vec2 c;void main(){vec2 d=(c-v)/22.;vec2 u=v+d*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));float w=1.;vec3 s=vec3(0.);for(int i=0;i<18;i++){s+=texture2D(t,u).rgb*w;w*=.93;u+=d;}gl_FragColor=vec4(s/18.,1.);}`,{t:tx(null),c:px()});
-const cu={tS:tx(rtS.texture),tB:tx(B[0].texture),tA:tx(rtA.texture),tY:tx(rtRay.texture),nT:tx(noiseT),kA:{value:1},kY:{value:.3},uT,asp:{value:1},ca:{value:.001},heat:{value:0},sh:{value:new T3.Vector4(.5,.5,0,0)},fl:{value:new T3.Vector4()},ex:{value:1.2},slow:{value:0},dan:{value:0},vig:{value:1},ctr:px(),blood:{value:0}};
-const mCo=pass(`uniform sampler2D tS,tB,tA,tY,nT;uniform float kA,kY,uT,asp,ca,heat,ex,slow,dan,vig,blood;uniform vec4 sh,fl;uniform vec2 ctr;
+const cu={tS:tx(rtS.texture),tB:tx(B[0].texture),tA:tx(rtA.texture),tY:tx(rtRay.texture),nT:tx(noiseT),kA:{value:1},kY:{value:.3},uT,tD:tx(null),kD:{value:0},zm:{value:new T3.Vector3(.5,.5,1)},so:px(),asp:{value:1},ca:{value:.001},heat:{value:0},sh:{value:new T3.Vector4(.5,.5,0,0)},fl:{value:new T3.Vector4()},ex:{value:1.2},slow:{value:0},dan:{value:0},vig:{value:1},ctr:px(),blood:{value:0}};
+const mCo=pass(`uniform sampler2D tS,tB,tA,tY,nT,tD;uniform vec3 zm;uniform vec2 so;uniform float kD,kA,kY,uT,asp,ca,heat,ex,slow,dan,vig,blood;uniform vec4 sh,fl;uniform vec2 ctr;
  vec3 aces(vec3 c){mat3 a=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777),b=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);c=a*c;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.4329510)+.238081);return clamp(b*c,0.,1.);}
- void main(){vec2 u=v;if(heat>.001){vec2 n=texture2D(nT,v*vec2(1.2*asp,1.)*.8-vec2(0.,uT*.22)).rg-.48;u+=n*heat*.022*(1.1-v.y);}
+ void main(){vec2 u=(v-zm.xy)/zm.z+zm.xy+so;if(heat>.001){vec2 n=texture2D(nT,v*vec2(1.2*asp,1.)*.8-vec2(0.,uT*.22)).rg-.48;u+=n*heat*.022*(1.1-v.y);}
  vec2 q=(v-sh.xy)*vec2(asp,1.);float r=length(q);float w=exp(-pow((r-sh.z)*11.,2.))*sh.w;u-=q/(r+.001)*w*.045/vec2(asp,1.);
  vec2 e=(u-ctr);float k=ca*(.35+dot(e,e)*4.)+w*.006;vec3 c=vec3(texture2D(tS,u-e*k*2.).r,texture2D(tS,u).g,texture2D(tS,u+e*k*2.).b);
+ if(kD>.5){vec4 d=texture2D(tD,u);c=c*(1.-min(d.a,1.))+d.rgb;}
  float ao=mix(1.,texture2D(tA,u).r,kA);float l=max(c.r,max(c.g,c.b));c*=mix(vec3(ao),vec3(1.),smoothstep(.6,1.6,l));
  c+=texture2D(tB,u).rgb*.27;c+=texture2D(tY,u).rgb*kY*vec3(1.,.72,.45);c+=fl.rgb*fl.w;c*=mix(vec3(.90,1.06,1.16),vec3(1.),blood);
  float g=dot(c,vec3(.25,.65,.1));c=mix(c,vec3(g)*vec3(1.05,.78,.62),slow*.5);c=mix(c,vec3(g*1.5+c.r*.25,c.g*.3,c.b*.25),blood*.45);
@@ -1882,19 +1889,43 @@ const mFX=pass(`uniform sampler2D t;uniform vec2 px;float L(vec3 c){return dot(c
  float mn=min(l,min(min(a,b),min(c,d))),mx=max(l,max(max(a,b),max(c,d)));if(mx-mn<max(.045,mx*.12)){gl_FragColor=vec4(m,1.);return;}vec2 D=vec2(-((a+b)-(c+d)),(a+c)-(b+d));float r=1./(min(abs(D.x),abs(D.y))+max((a+b+c+d)*.03,.008));D=clamp(D*r,-8.,8.)*px;
  vec3 A=.5*(texture2D(t,v+D*(1./3.-.5)).rgb+texture2D(t,v+D*(2./3.-.5)).rgb),E=A*.5+.25*(texture2D(t,v-D*.5).rgb+texture2D(t,v+D*.5).rgb);float e=L(E);gl_FragColor=vec4(e<mn||e>mx?A:E,1.);}`,{t:tx(rtL.texture),px:px()});
 // ---------- state
-const Q={high:{dpr:1.5,ao:1,refl:1,ray:1,sh:1},medium:{dpr:1,ao:1,refl:0,ray:1,sh:1},low:{dpr:.75,ao:0,refl:0,ray:0,sh:0}};
-let rageT=0,rageK=0,dread=0,rollK=0,artK=0,hornOn=0,auraT=0,auraK=0,hornT=0,horn=0,redK=0,fxK=0,shutK=0,browK=0,warm=2;const nod=new T3.Euler();const eyeO=new T3.Object3D();let W=1,H=1,q='high',topQ='high',frameMs=16,lastNow=0,slowFor=0,time=0,play=0,wantPlay=0,titleOn=false,phase=0,phT=0,phAt=0,shake=0,punch=0,zoom=0,slowK=0,frz=0,danger=0,tier=0,tierT=0,caK=0,shT=9,shP=0,moodN='idle',moodT=0,blinkT=3,blink=0,rise=0,lean=0,headX=0,headZ=0,open=0,handUp=0,hot=0,liftK=0,coinTm=0,reflTick=0;
+const Q={high:{dpr:1.5,ao:1,refl:1,ray:1,sh:1},medium:{dpr:1,ao:1,refl:0,ray:1,sh:1},low:{dpr:.8,ao:0,refl:0,ray:0,sh:0,lite:1},smooth:{dpr:1,ao:0,refl:0,ray:1,sh:0,lite:1}};
+let rageT=0,rageK=0,dread=0,rollK=0,artK=0,hornOn=0,auraT=0,auraK=0,hornT=0,horn=0,redK=0,fxK=0,shutK=0,browK=0,warm=2;const nod=new T3.Euler();const eyeO=new T3.Object3D();let W=1,H=1,q='high',topQ='high',frameMs=16,lastNow=0,slowFor=0,time=0,play=0,wantPlay=0,titleOn=false,phase=0,phT=0,phAt=0,shake=0,punch=0,zoom=0,slowK=0,frz=0,danger=0,tier=0,tierT=0,caK=0,shT=9,shP=0,moodN='idle',moodT=0,blinkT=3,blink=0,rise=0,lean=0,headX=0,headZ=0,open=0,handUp=0,hot=0,liftK=0,coinTm=0,reflTick=0,warmed=null;
 const ptr=new T3.Vector2(),look=new T3.Vector2(),shC=new T3.Vector2(.5,.5),flash=new T3.Vector4();let flashA=0;
 const onPtr=e=>{ptr.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2)};addEventListener('pointermove',onPtr,{passive:true});
 const st={onBounce:null,onLand:null,get info(){return{fps:Math.round(1000/frameMs),quality:q}}};
-function sizeAll(){const d=Math.min(window.devicePixelRatio||1,Q[q].dpr>1?1.5:Q[q].dpr)*(q=='low'?1:1),w=Math.max(2,Math.round(W*d)),h=Math.max(2,Math.round(H*d));R.setPixelRatio(1);R.setSize(w,h,false);
- rtS.setSize(w,h);rtL.setSize(w,h);const w2=w>>1||1,h2=h>>1||1;rtA.setSize(w2,h2);rtA2.setSize(w2,h2);rtM.setSize(w2,h2);rtRay.setSize(w>>2||1,h>>2||1);B.forEach((b,i)=>b.setSize(Math.max(1,w>>(i+1)),Math.max(1,h>>(i+1))));
+// ---------- smooth mode: the die, coins and sparks are drawn every frame on a layer of their own. The room behind them is
+// drawn in slices spread over a few frames, then swapped in whole, so no single frame has to carry all of it.
+const LV=[[1,3],[.8,2],[.65,2]],SLICES=8,LAST=SLICES+1,LIVE=[contact,ring,die,coin,rain,sparks],LIVEBIT=30;let lv=0,lvLock=false,lvOld=0,lvAge=9;
+const room=[0,1].map(()=>rt(HF,{depthBuffer:true})),rtD=rt(HF,{depthBuffer:true}),bcam=new T3.PerspectiveCamera(),dcam=new T3.PerspectiveCamera();let step=0,shownRoom=0,fresh=true,sorted=false;
+scene.traverse(o=>{if(o.isLight)o.layers.mask=-1});dcam.layers.set(LIVEBIT);LIVE.forEach(o=>o.layers.enable(LIVEBIT));
+// light adds to the room but must not cover it
+for(const o of[ring,sparks])Object.assign(o.material,{blending:T3.CustomBlending,blendSrc:T3.SrcAlphaFactor,blendDst:T3.OneFactor,blendSrcAlpha:T3.ZeroFactor,blendDstAlpha:T3.OneFactor});
+function sortRoom(){sorted=true;const all=[],load=Array(SLICES).fill(0);scene.traverse(o=>{if(!(o.isMesh||o.isPoints||o.isLine)||LIVE.includes(o))return;for(let b=0;b<=SLICES;b++)o.layers.disable(8+b);
+  const m=Array.isArray(o.material)?o.material:[o.material];if(m.some(x=>x.transparent)){o.layers.enable(8+SLICES);return}let seen=true;for(let p=o;p;p=p.parent)seen=seen&&p.visible;const g=o.geometry;all.push([o,seen?m.length+((g.index||g.attributes.position).count*(o.isInstancedMesh?o.count:1))/6000:.01])});
+ all.sort((a,b)=>b[1]-a[1]).forEach(([o,c])=>{const b=load.indexOf(Math.min(...load));load[b]+=c;o.layers.enable(8+b)})}
+const copyCam=(a,b)=>{a.position.copy(b.position);a.quaternion.copy(b.quaternion);a.projectionMatrix.copy(b.projectionMatrix);a.projectionMatrixInverse.copy(b.projectionMatrixInverse);a.updateMatrixWorld()};
+function bloom(src){mPre.uniforms.t.value=src;blit(mPre,B[0]);for(let i=1;i<5;i++){mDn.uniforms.t.value=B[i-1].texture;mDn.uniforms.px.value.set(1/B[i-1].width,1/B[i-1].height);blit(mDn,B[i])}
+ cu.kY.value=Q[q].ray&&phase<2?.17+.2*frz:0;if(cu.kY.value){qv.copy(chand.position).project(cam);mRay.uniforms.c.value.set(clamp(qv.x*.5+.5,-.3,1.3),clamp(qv.y*.5+.5,-.3,1.4));mRay.uniforms.t.value=B[1].texture;blit(mRay,rtRay)}
+ R.autoClear=false;for(let i=4;i>0;i--){mUp.uniforms.t.value=B[i].texture;mUp.uniforms.px.value.set(1/B[i].width,1/B[i].height);blit(mUp,B[i-1])}R.autoClear=true}
+function drawLite(){const bg=scene.background;scene.updateMatrixWorld();scene.autoUpdate=false;
+ // the title, the walk to the table and the finale move the camera, so there the room gets a bigger share
+ let n=fresh?LAST+1-(step=0):phase||play<1?5:LV[q=='low'?1:lv][1];
+ while(n--){const back=room[1-shownRoom];
+  if(step<LAST){if(!step){if(!sorted||fresh)sortRoom();copyCam(bcam,cam)}bcam.layers.set(8+step);R.autoClear=!step;scene.background=step?null:bg;R.setRenderTarget(back);R.render(scene,bcam);R.autoClear=true;step++}
+  else{bloom(back.texture);shownRoom=1-shownRoom;copyCam(dcam,bcam);cu.tS.value=back.texture;step=0}}
+ fresh=false;scene.background=null;R.setClearColor(0,0);R.setRenderTarget(rtD);R.render(scene,dcam);R.setClearColor(0,1);scene.background=bg;scene.autoUpdate=true}
+// too slow: fewer pixels and smaller slices. If that does not help, the device itself holds the rate (battery saver), so go back
+function pace(el){lvAge+=el/1000;if(q!='smooth'||lvLock)return;if(lvOld&&lvAge>2.5){if(frameMs>lvOld*.92){lv--;lvLock=true;sizeAll()}lvOld=0}
+ slowFor=frameMs>19.5?slowFor+el:Math.max(0,slowFor-el*2);if(!lvOld&&slowFor>1500&&lv<LV.length-1){lvOld=frameMs;lvAge=0;slowFor=0;lv++;sizeAll()}}
+function sizeAll(){const lite=!!Q[q].lite,d=Math.min(window.devicePixelRatio||1,q=='smooth'?LV[lv][0]:Q[q].dpr>1?1.5:Q[q].dpr),w=Math.max(2,Math.round(W*d)),h=Math.max(2,Math.round(H*d));R.setPixelRatio(1);R.setSize(w,h,false);
+ const w2=w>>1||1,h2=h>>1||1;for(const[t,a,b]of[[rtS,w,h],[rtA,w2,h2],[rtA2,w2,h2],[rtM,w2,h2]])t.setSize(lite?4:a,lite?4:b);for(const t of[...room,rtD])t.setSize(lite?w:4,lite?h:4);rtL.setSize(w,h);fresh=true;st.lite=lite;cu.kD.value=lite?1:0;if(lite)cu.kA.value=0;cu.tD.value=rtD.texture;cu.tS.value=lite?room[shownRoom].texture:rtS.texture;if(!lite){cu.zm.value.z=1;cu.so.value.set(0,0)}rtRay.setSize(w>>2||1,h>>2||1);B.forEach((b,i)=>b.setSize(Math.max(1,w>>(i+1)),Math.max(1,h>>(i+1))));
  mAO.uniforms.px.value.set(1/w2,1/h2);mPre.uniforms.px.value.set(.75/w,.75/h);mFX.uniforms.px.value.set(1/w,1/h);cu.asp.value=w/h;sparkM.uniforms.uPx.value=emb.material.uniforms.uPx.value=ash.material.uniforms.uPx.value=h*1.1;setCam()}
 let side=1;
 function setCam(){const e=play*play*(3-2*play),usable=isPhone?W:W-340*e*side,a=usable/H;cam.aspect=W/H;cam.fov=clamp(Math.max(mix(50,54.5,e),2*Math.atan(mix(isPhone?.35:.4586,.4586,e)/a)*180/PI),50,88);
  const ox=isPhone?0:170*e*side,oy=H*(!isPhone?.056*e:isLand?mix(.03,.10,e):mix(.055,.10,e));cam.setViewOffset(W,H,ox,oy,W,H);cam.updateProjectionMatrix();cu.ctr.value.set(.5-ox/W,.5+oy/H);mAO.uniforms.pr.value=cam.projectionMatrix.elements[5]*.5}
 st.resize=(w,h)=>{W=Math.max(1,w);H=Math.max(1,h);sizeAll()};
-let autoQ=true,fastFor=0,drops=0;st.setQuality=(n,self)=>{if(n=='auto'||n=='phone'){autoQ=true;n=topQ=n=='auto'?'high':'medium'}else if(!self)autoQ=false;if(!Q[n])return;q=n;key.castShadow=!!Q[n].sh;slowFor=0;sizeAll()};
+let autoQ=true,fastFor=0,drops=0;st.setQuality=(n,self)=>{if(n=='auto'||n=='phone'){autoQ=true;n=topQ=n=='auto'?'high':'smooth';lv=0;lvLock=false;lvOld=0}else if(!self)autoQ=false;if(!Q[n])return;q=n;key.castShadow=!!Q[n].sh;slowFor=0;sizeAll();document.documentElement.classList.toggle('lite',!!Q[n].lite)};
 // ---------- die motion
 const qF={};for(let f=1;f<=6;f++){qF[f]=f==4?new Q4().setFromAxisAngle(new V3(0,1,0),PI):new Q4().setFromUnitVectors(new V3(...NRM[f]),new V3(0,0,1))}
 const rest=new V3(0,TY+DH,TZ),present=new Q4().setFromEuler(new T3.Euler(-.27,-.20,0,'XYZ')),qI=new Q4(),qa=new Q4(),qb=new Q4(),qc=new Q4(),va=new V3(),vb=new V3(),mat4=new T3.Matrix4();
@@ -1902,7 +1933,7 @@ let th=null,face=6,hov=false,hovK=0;die.quaternion.copy(present).multiply(qF[6])
 const CUT=[0,.40,.68,.87,1],HGT=[1.35,.55,.2,.045];
 function orient(t,o){const e=1-Math.pow(1-t,1.7);qa.setFromAxisAngle(th.ax,th.ang*(1-e));return o.copy(qa).multiply(th.qf)}
 st.throwDie=o=>{o=o||{};const f=clamp(Math.round(o.face||1),1,6),d=Math.max(.12,o.dur||.8);setSkin(o.gold?'gold':o.skin||'red');face=f;const a=Math.random()*6.283,r=.55+Math.random()*.3;const p1=new V3(Math.cos(a)*r*1.15,0,TZ+Math.sin(a)*r*.6+.1),p2=new V3(p1.x*.35-p1.z*.0+rnd(.35),0,mix(p1.z,TZ,.6)+rnd(.2)),p3=new V3(p2.x*.3,0,mix(p2.z,TZ,.7));
- th={t:0,d,b:0,qf:qF[f].clone(),ax:new V3(rnd(1)+.8*(Math.random()<.5?-1:1),rnd(.8),rnd(1.4)).normalize(),ang:PI*(2.2+Math.min(3.5,d*3.2)),p:[die.position.clone(),p1,p2,p3,rest.clone()],y0:0,corr:new Q4()};
+ th={t:0,d,b:0,qf:qF[f].clone(),ax:new V3(rnd(1)+.8*(Math.random()<.5?-1:1),rnd(.8),rnd(1.4)).normalize(),ang:Math.min(PI*(2.2+Math.min(3.5,d*3.2)),st.lite?13.5*d:99),p:[die.position.clone(),p1,p2,p3,rest.clone()],y0:0,corr:new Q4()};
  th.y0=Math.max(0,die.position.y-TY-support(die.quaternion));orient(0,qb);th.corr.copy(die.quaternion).multiply(qb.invert());hov=false;hot=0;dieU.uHot.value=f;liftK=0};
 function support(qq){const e=mat4.makeRotationFromQuaternion(qq).elements,r=.13*DS;return (DH-r)*(Math.abs(e[1])+Math.abs(e[5])+Math.abs(e[9]))+r}
 st.hover=b=>{hov=!!b;if(b)th=null};
@@ -1910,13 +1941,13 @@ function moveDie(dt){
  if(phase==3){va.set(0,1.75,TZ);die.position.lerp(va,1-Math.exp(-dt*1.5));qa.setFromEuler(new T3.Euler(dt*.18,dt*.32,0));die.quaternion.premultiply(qa).normalize();hot=damp(hot,.5,2,dt);return}
  if(th){th.t+=dt;const t=Math.min(1,th.t/th.d);let i=0;while(i<3&&t>=CUT[i+1])i++;const s=clamp((t-CUT[i])/(CUT[i+1]-CUT[i]));
   while(th.b<i){th.b++;const p=[0,1,.5,.22][th.b];if(t<1||th.b<3){shake=Math.max(shake,.035*p);burst(5*p|0,0xff8a3a,1.2*p);if(st.onBounce)st.onBounce(p)}}
-  orient(t,die.quaternion);if(t<.35){qc.set(0,0,0,1).slerp(th.corr,1-smooth(0,.35,t));die.quaternion.premultiply(qc)}
+  orient(t,die.quaternion);const w=st.lite?.85:.35;if(t<w){qc.set(0,0,0,1).slerp(th.corr,1-smooth(0,w,t));die.quaternion.premultiply(qc)}
   va.copy(th.p[i]).lerp(th.p[i+1],s);const hh=HGT[i]*Math.min(1,.55+th.d*.6)*4*s*(1-s)+(i==0?th.y0*(1-s)*(1-s):0);die.position.set(va.x,TY+support(die.quaternion)+hh,va.z);
   if(t>=1){die.position.copy(rest);die.quaternion.copy(th.qf);th=null;liftK=0;ring.material.opacity=.9;ring.scale.setScalar(1);if(st.onLand)st.onLand()}return}
  if(hov){hovK=1;die.position.lerp(va.set(0,TY+.92+Math.sin(time*2)*.03,TZ+.35),1-Math.exp(-dt*6));qa.setFromEuler(new T3.Euler(dt*.9,dt*1.3,dt*.3));die.quaternion.premultiply(qa).normalize();hot=damp(hot,0,8,dt);return}
  liftK=Math.min(1,liftK+dt*5);const e=smooth(0,1,liftK);qI.set(0,0,0,1).slerp(present,e).multiply(qF[face]);die.quaternion.slerp(qI,1-Math.exp(-dt*22));va.copy(rest);va.y+=e*(.10+Math.sin(time*2)*.018);die.position.lerp(va,1-Math.exp(-dt*22));hot=damp(hot,1,9,dt);
  if(phase==2&&phT>1.5)die.position.y=Math.max(die.position.y,1.6)}
-const toScreen=(p,r)=>{va.copy(p).project(cam);const x=(va.x+1)*W/2,y=(1-va.y)*H/2;vb.copy(p).applyMatrix4(cam.matrixWorldInverse);return{x,y,r:r*cam.projectionMatrix.elements[5]*H/2/Math.max(.1,-vb.z)}};
+const toScreen=(p,r)=>{const c=st.lite?dcam:cam,z=cu.zm.value,o=cu.so.value;va.copy(p).project(c);const x=((va.x*.5+.5-o.x-z.x)*z.z+z.x)*W,y=(1-((va.y*.5+.5-o.y-z.y)*z.z+z.y))*H;vb.copy(p).applyMatrix4(c.matrixWorldInverse);return{x,y,r:r*z.z*c.projectionMatrix.elements[5]*H/2/Math.max(.1,-vb.z)}};
 st.dieScreen=()=>toScreen(die.position,DS*.72);st.coinScreen=()=>toScreen(coin.position,.27);
 st.showCoin=b=>{if(b&&!coin.visible){const s=Math.random()<.5?-1:1;coinB.set(s*(1.0+Math.random()*.55),2.05+Math.random()*.5,1.7);coinTm=0;burst(24,0xffc040,1.6,coinB)}coin.visible=!!b;if(b)coin.position.copy(coinB)};
 st.hitCoin=(x,y)=>{if(!coin.visible)return false;const c=st.coinScreen();return Math.hypot(x-c.x,y-c.y)<Math.max(46,c.r*1.9)};
@@ -1962,7 +1993,7 @@ function fidget(dt,M){const H3=HANDS3,u=H3.u.value;
  for(const n of H3.nails){const a=u[n.k],c=Math.cos(a),q=Math.sin(a),y=n.p.y-n.y,z=n.p.z-n.z;n.m.position.set(n.p.x,n.y+y*c+z*q,n.z+z*c-y*q);n.m.quaternion.copy(fidQ.setFromAxisAngle(fidV.set(1,0,0),-a)).multiply(n.q)}}
 st.fidget=(k,h=0,t=0)=>{fid={k,h};fidT=t;fidW=5};
 st.update=(dt,g)=>{
- g=g||{};dt=clamp(dt||0,0,.1);{const want=phase?0:1;if(side!=want){side+=(want-side)*Math.min(1,dt*2.5);if(Math.abs(want-side)<.002)side=want;setCam()}}const now=performance.now(),el=now-lastNow;lastNow=now;if(el>3&&el<200&&!document.hidden){frameMs=mix(frameMs,el,.06);if(frameMs>24)slowFor+=el;else slowFor=Math.max(0,slowFor-el*2);if(autoQ&&slowFor>2600&&q!='low'){st.setQuality(q=='high'?'medium':'low',1);frameMs=16;fastFor=0;drops++}fastFor=frameMs<18.5?fastFor+el:0;if(autoQ&&drops<3&&fastFor>15000&&q!=topQ){fastFor=0;st.setQuality(q=='low'?'medium':'high',1)}}
+ g=g||{};dt=clamp(dt||0,0,.1);{const want=phase?0:1;if(side!=want){side+=(want-side)*Math.min(1,dt*2.5);if(Math.abs(want-side)<.002)side=want;setCam()}}const now=performance.now(),el=now-lastNow;lastNow=now;if(el>3&&el<200&&!document.hidden){frameMs=mix(frameMs,el,.06);if(q=='smooth')pace(el);else{if(frameMs>24)slowFor+=el;else slowFor=Math.max(0,slowFor-el*2);if(autoQ&&slowFor>2600&&q!='low'){st.setQuality(q=='high'?'medium':'low',1);frameMs=16;fastFor=0;drops++}fastFor=frameMs<18.5?fastFor+el:0;if(autoQ&&drops<3&&fastFor>15000&&q!=topQ){fastFor=0;st.setQuality(q=='low'?'medium':'high',1)}}}
  time+=dt;uT.value=time;phT+=dt;if(phase==2)phT=Math.max(phT,(performance.now()-phAt)/1000);const sd=dt*(g.slow?.25:1);
  slowK=damp(slowK,g.slow?1:0,6,dt);frz=damp(frz,g.frenzy?1:0,4,dt);danger=damp(danger,g.danger||0,4,dt);tier=damp(tier,tierT,1.2,dt);uTier.value=clamp(tier+frz*.35);uFrz.value=frz;
  play=wantPlay>play?Math.min(1,play+dt/1.6):Math.max(wantPlay,play-dt/1.6);{const z=mix(.72,1,play);die.scale.setScalar(DS*z);rest.set((1-play)*.95,TY+DH*z,TZ-(1-play)*.45)}moveDie(sd>0&&!hov&&th?dt:dt);dieU.uHotK.value=hot;
@@ -1978,7 +2009,7 @@ st.update=(dt,g)=>{
  // sparks
  let any=false;for(let i=0;i<NS;i++){const l=sv[i*4+3];if(l<=0){continue}any=true;sv[i*4+3]=l-sd;sv[i*4+1]-=5.5*sd;const j=i*3;sp[j]+=sv[i*4]*sd;sp[j+1]+=sv[i*4+1]*sd;sp[j+2]+=sv[i*4+2]*sd;if(sp[j+1]<TY+.02&&phase<2&&Math.hypot(sp[j],sp[j+2]-TZ)<1.7&&sv[i*4+1]<0){sp[j+1]=TY+.02;sv[i*4+1]*=-.45}ss[i]=Math.max(0,Math.min(1,(l-sd)*1.7))}
  sparks.visible=any;if(any){sg.attributes.position.needsUpdate=sg.attributes.col.needsUpdate=sg.attributes.sz.needsUpdate=true}
- let live=false;for(let i=0;i<RN;i++){const r=rv[i];if(r.l>0){live=true;r.l-=sd;r.v+=7*sd;r.y-=r.v*sd;r.x+=r.vx*sd;const fy=phase>=2?-99:Math.hypot(r.x,r.z-TZ)<1.7?TY+.03:.03;if(r.y<fy&&r.y>fy-.7){r.y=fy;r.v*=-.38}const s=Math.min(1,r.l*3);dmy.position.set(r.x,r.y,r.z);dmy.rotation.set(time*6*(r.v?1:0)+i,i,time*3+i);dmy.scale.setScalar(s)}else{dmy.position.set(0,-99,0);dmy.scale.setScalar(.001)}dmy.updateMatrix();rain.setMatrixAt(i,dmy.matrix)}rain.visible=live;if(live)rain.instanceMatrix.needsUpdate=true;
+ let live=rv.some(r=>r.l>0);if(live||rain.visible)for(let i=0;i<RN;i++){const r=rv[i];if(r.l>0){r.l-=sd;r.v+=7*sd;r.y-=r.v*sd;r.x+=r.vx*sd;const fy=phase>=2?-99:Math.hypot(r.x,r.z-TZ)<1.7?TY+.03:.03;if(r.y<fy&&r.y>fy-.7){r.y=fy;r.v*=-.38}const s=Math.min(1,r.l*3);dmy.position.set(r.x,r.y,r.z);dmy.rotation.set(time*6*(r.v?1:0)+i,i,time*3+i);dmy.scale.setScalar(s)}else{dmy.position.set(0,-99,0);dmy.scale.setScalar(.001)}dmy.updateMatrix();rain.setMatrixAt(i,dmy.matrix)}rain.visible=live;if(live)rain.instanceMatrix.needsUpdate=true;
  if(coin.visible){coinTm+=dt;coin.rotation.y+=dt*3.2;coin.position.set(coinB.x+Math.sin(time*.9)*.12,coinB.y+Math.sin(time*2.1)*.09,coinB.z);coin.scale.setScalar(smooth(0,.35,coinTm))}
  ring.material.opacity=Math.max(0,ring.material.opacity-dt*2.2);ring.scale.addScalar(sd*2.6);
  // dealer acting
@@ -2010,19 +2041,19 @@ st.update=(dt,g)=>{
  rimL.color.copy(ev?C(0xff3018):rimBase).lerp(tc.copy(C(0xff0a08)),rageK);rimL.intensity=(2.3+Math.max(auraK*2,rageK*4)+frz*3+ev*3)*(.9+.1*Math.sin(time*3));rimR.intensity=(2.4+frz*2)*fl;rimR.color.copy(ev||frz>.5?C(0xff4a14):sideC);front.intensity=.85*mix(.45,1,play)*sl;if(phase==3){chL.intensity=.3;rimL.intensity=3.5;rimR.intensity=3}
  cone.material.uniforms.k.value=(.07+frz*.04)*sl*mix(1.2,1,play);signM.color.setScalar((ev?1.7:1.2)*(.97+.03*Math.sin(time*23))*(titleOn?.5:1));contact.material.uniforms.k.value=.85*clamp(1-(die.position.y-rest.y)*.9)*(phase?0.6:1);contact.position.x=die.position.x;contact.position.z=die.position.z;
  // camera
- zoom=damp(zoom,slowK>.02&&(g.slow||hov)?1:punch*.45,5,dt);punch*=Math.pow(.15,dt);const k=shake+frz*.014,e=play*play*play*(play*(6*play-15)+10),t=time;
- cp.set(mix(Math.sin(t*.13)*.6,Math.sin(t*.23)*.05,e),mix(1.62+Math.sin(t*.17)*.18,2.75-.35*zoom+Math.sin(t*.31)*.02,e),mix(3.75+Math.cos(t*.11)*.25,6.3-1.15*zoom,e));cl.set(0,mix(2.50,2.13-.22*zoom,e),mix(-.6,.0+.6*zoom,e));
+ zoom=damp(zoom,slowK>.02&&(g.slow||hov)?1:punch*.45,5,dt);punch*=Math.pow(.15,dt);const lite=st.lite,k0=shake+frz*.014,k=lite?0:k0,zoom3=lite?0:zoom,e=play*play*play*(play*(6*play-15)+10),t=time;
+ cp.set(mix(Math.sin(t*.13)*.6,Math.sin(t*.23)*.05,e),mix(1.62+Math.sin(t*.17)*.18,2.75-.35*zoom3+Math.sin(t*.31)*.02,e),mix(3.75+Math.cos(t*.11)*.25,6.3-1.15*zoom3,e));cl.set(0,mix(2.50,2.13-.22*zoom3,e),mix(-.6,.0+.6*zoom3,e));
  if(phase==2){const z=smooth(0,5,phT);cp.y+=z*1.0;cl.y-=z*.7;cp.z+=z*.5;const n=smooth(3.4,5.4,phT);cp.z-=n*1.9;cp.y-=n*.35;cl.y+=n*.5}if(phase==3){cp.set(Math.sin(t*.1)*.4,2.6,6.6);cl.set(0,1.75,TZ-.5)}
  cam.position.set(cp.x+Math.sin(t*61)*k*.5+rnd(k),cp.y+Math.sin(t*53)*k*.5+rnd(k),cp.z+rnd(k*.5));cam.lookAt(cl);cam.rotateZ(Math.sin(t*47)*k*.12);shake*=Math.pow(.02,dt);setCam();cam.updateMatrixWorld();
  // render
+ {const w=warm>0;if(w||warmed){if(!warmed)warmed=[coin,rain,sparks].map(o=>o.visible);[coin,rain,sparks].forEach((o,i)=>o.visible=w||warmed[i]);if(!w)warmed=null}}
+ if(lite){va.copy(rest).project(dcam);const a=k0*.085;cu.zm.value.set(clamp(va.x*.5+.5),clamp(va.y*.5+.5),1+zoom*.22*e+Math.min(.03,a*.6));cu.so.value.set((Math.sin(t*61)*.5+rnd(1))*a/cu.asp.value*.6,(Math.sin(t*53)*.5+rnd(1))*a*.6);drawLite()}else{
  R.shadowMap.needsUpdate=true;const S=Q[q],refl=S.refl&&phase<2;reflK.value=refl?1:0;
  if(refl){mcam.position.set(cam.position.x,-cam.position.y,cam.position.z);mcam.up.set(0,-1,0);mcam.lookAt(cl.x,-cl.y,cl.z);mcam.projectionMatrix.copy(cam.projectionMatrix);mcam.projectionMatrixInverse.copy(cam.projectionMatrixInverse);mcam.updateMatrixWorld();mcam.matrixWorldInverse.copy(mcam.matrixWorld).invert();reflM.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(mcam.projectionMatrix).multiply(mcam.matrixWorldInverse);
   floor.visible=false;fogs.forEach(f=>f.visible=false);R.setRenderTarget(rtM);R.render(scene,mcam);floor.visible=true;fogs.forEach(f=>f.visible=true)}
  R.setRenderTarget(rtS);R.render(scene,cam);
  const ao=S.ao&&hasDepth;cu.kA.value=ao?.92:0;if(ao){blit(mAO,rtA2);const d=mAB.uniforms;d.tA.value=rtA2.texture;d.dir.value.set(1.3/rtA.width,0);blit(mAB,rtA);d.tA.value=rtA.texture;d.dir.value.set(0,1.3/rtA.height);blit(mAB,rtA2);cu.tA.value=rtA2.texture}
- mPre.uniforms.t.value=rtS.texture;blit(mPre,B[0]);for(let i=1;i<5;i++){mDn.uniforms.t.value=B[i-1].texture;mDn.uniforms.px.value.set(1/B[i-1].width,1/B[i-1].height);blit(mDn,B[i])}
- cu.kY.value=S.ray&&phase<2?.17+.2*frz:0;if(cu.kY.value){qv.copy(chand.position).project(cam);mRay.uniforms.c.value.set(clamp(qv.x*.5+.5,-.3,1.3),clamp(qv.y*.5+.5,-.3,1.4));mRay.uniforms.t.value=B[1].texture;blit(mRay,rtRay)}
- R.autoClear=false;for(let i=4;i>0;i--){mUp.uniforms.t.value=B[i].texture;mUp.uniforms.px.value.set(1/B[i].width,1/B[i].height);blit(mUp,B[i-1])}R.autoClear=true;
+ bloom(rtS.texture)}
  shT+=dt;const sA=shT<1.1?shP*(1-shT/1.1):0;cu.sh.value.set(shC.x,shC.y,shT*1.25,sA);caK*=Math.pow(.05,dt);cu.ca.value=.0025+caK*.022+slowK*.005+frz*.004+shake*.06;cu.heat.value=frz*.55+(phase==1?.35:phase==2?.7:0);flashA*=Math.pow(.004,dt);cu.fl.value.set(flash.x,flash.y,flash.z,flashA);cu.slow.value=slowK;cu.dan.value=danger;cu.vig.value=1+slowK*.8+dread*.3;cu.ex.value=mix(.95,1.2,play)*(phase==3?.95:1);
  blit(mCo,rtL);blit(mFX,null);
 };
@@ -3412,7 +3443,7 @@ function dieTick(dt){
  if(dieUp){if((dieT-=dt)<=0){$('dieup').classList.remove('show');body.classList.remove('du');dieT=.6;dieUp=dieUp.out?null:{...dieUp,out:1}}}
  else if(dieQ.length&&!(cine&&on)&&!modal)showDie(dieQ.shift());
  spin+=dt*1.1*(modal=='dicescr'?grabTick(dt):1);
- if(modal=='dicescr')stage.preview($('bigdie'),lookOf(peek),spin,grab.q);else if(dieUp)stage.preview($('dudie'),lookOf(dieUp.id),spin*1.6)}
+ if(modal=='dicescr')stage.preview($('bigdie'),lookOf(peek),spin,grab.q);else if(dieUp&&!(stage.lite&&dieUp.shot)){dieUp.shot=1;stage.preview($('dudie'),lookOf(dieUp.id),stage.lite?.6:spin*1.6)}}
 const lookOf=id=>id=='std'?'red':id,OTHERS=D.DICE.length-1,caseOpen=()=>P.wins>0||P.own.length>0;
 {const e=$('enddice');e.innerHTML=ART.kase()+'<span>Your dice</span><b class="bang">!</b>';e.onpointerenter=()=>sfx.hover()}
 const cases=[$('dicebtn'),$('casebtn')];cases.forEach((b,i)=>{b.innerHTML=ART.kase()+(i?'<span>Dice</span>':'')+'<b class="bang">!</b>';b.title=i?'Dice case [C]':'Dice case';b.onpointerenter=()=>sfx.hover()});
@@ -3934,7 +3965,7 @@ b.onclick=()=>{b.blur();if(skip){skip=false;return}openLog('run')}}
 for(const i of['ledgerbtn','menubtn','how','tset'])$(i).onpointerenter=()=>sfx.hover();
 $('vmus').value=opt.mus;$('vsfx').value=opt.sfx;$('qual').value=opt.qual;$('calm').checked=opt.calm;
 $('vmus').oninput=e=>{opt.mus=+e.target.value;opt.mute=false;volumes();saveOpt();soundUi()};$('vsfx').oninput=e=>{opt.sfx=+e.target.value;opt.mute=false;volumes();saveOpt();soundUi()};$('vsfx').onchange=()=>sfx.coins(3);
-$('qual').onchange=e=>{opt.qual=e.target.value;stage.setQuality(opt.qual);saveOpt()};$('calm').onchange=e=>{opt.calm=e.target.checked;saveOpt()};
+$('qual').onchange=e=>{opt.qual=e.target.value;stage.setQuality(qualOf());saveOpt()};$('calm').onchange=e=>{opt.calm=e.target.checked;saveOpt()};
 $('full').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p)p.catch(()=>toast('Fullscreen is blocked here'))}catch(e){toast('Fullscreen is blocked here')}};
 let sure=0;$('reset').onclick=()=>{if(Date.now()-sure<4000){noSave=true;try{localStorage.removeItem(SAVE);localStorage.removeItem(OLD);localStorage.removeItem(DICEKEY)}catch(e){}location.reload()}else{sure=Date.now();$('reset').textContent='Sure? Everything goes';setTimeout(()=>$('reset').textContent='Wipe save',4000)}};
 let sure2=0;$('newrun').onclick=()=>{if(Date.now()-sure2<4000){sure2=0;$('newrun').textContent='New run';newRun()}else{sure2=Date.now();$('newrun').textContent='Sure? Dice and altar stay';setTimeout(()=>$('newrun').textContent='New run',4000)}};$('tomain').onclick=()=>{save();location.reload()};
@@ -3981,6 +4012,7 @@ function drawCheck(){const x=CX,c=chk,evil=c.kind=='defy',hex=c.kind=='curse',R=
  if(hex)for(let i=0;i<3;i++){const a=1.5708+(1-i)*.3,X=160+Math.cos(a)*88,Y=160+Math.sin(a)*88,q=i<c.step?11:9;x.beginPath();x.moveTo(X,Y-q);x.lineTo(X+q,Y);x.lineTo(X,Y+q);x.lineTo(X-q,Y);x.closePath();x.fillStyle=i<c.step?'#ffd060':'#1a0830f0';x.shadowColor='#ffb52e';x.shadowBlur=i<c.step?16:0;x.fill();x.shadowBlur=0;x.lineWidth=2.5;x.strokeStyle=i<c.step?'#fff6c8':'#c08aff';x.stroke()}
  const p=stage.dieScreen();const q=c.no>0?Math.sin(c.t*60)*c.no*16:0;$('check').style.transform=`translate(${p.x-160+q}px,${p.y-160}px)`}
 
+const qualOf=()=>opt.qual=='auto'&&isTouch&&Math.min(innerWidth,innerHeight)<=1100?'phone':opt.qual;
 let prev=performance.now(),errs=0;
 const dreadOf=()=>s.won?0:Math.min(3,D.gates(s).filter(g=>g<=s.defied).length+(chk&&chk.kind=='defy'?1:0));
 let devilT=0;
@@ -4012,8 +4044,9 @@ function tick(dt){
  dieTick(dt);bwTick(dt);coach(dt);rbTick(dt);
  if(modal=='altarscr')return;if(!modal||modal=='dealscr'||modal=='rbscr'||modal=='rbintro'||modal=='hxintro'||!on)stage.update(dt,G);else stage.update(0,G);
 }
-function frame(){requestAnimationFrame(frame);const now=performance.now(),dt=clamp((now-prev)/1000,0,.1);prev=now;try{tick(dt)}catch(e){if(errs++<3)console.error(e)}}
-stage.onLand=land;stage.onBounce=v=>sfx.bounce(v);stage.setQuality(opt.qual=='auto'&&isPhone&&Math.min(innerWidth,innerHeight)<=540?'phone':opt.qual);
+// the time of the screen refresh, not of this call: motion stays even when a frame starts late
+function frame(at){requestAnimationFrame(frame);const now=at||performance.now(),dt=clamp((now-prev)/1000,0,isTouch?.05:.1);prev=now;try{tick(dt)}catch(e){if(errs++<3)console.error(e)}}
+stage.onLand=land;stage.onBounce=v=>sfx.bounce(v);stage.setQuality(qualOf());
 stage.title(true);stage.setTheme(themeOf());stage.setSkin(skin());diceBtn();altarMark();stage.preview($('dudie'),'red',0);resize();$('money').textContent=fmt(s.money);
 if(!fresh){$('enter').textContent=s.won?'Return to the ruins':'Return to the table';$('saveinfo').textContent=`Circle ${s.circle}, ${D.circleName(s.circle)}. ${s.won?'The house has fallen.':fmt(s.money)+' on the table.'}`}
 if(!has3D)$('saveinfo').textContent='3D is unavailable in this browser, so the table is hidden. The game still plays.';
