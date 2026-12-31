@@ -1020,7 +1020,10 @@ html:not(.phone) #tabs button{letter-spacing:-.2px;font-size:13.5px}html:not(.ph
 html:not(.phone) .bjhand{margin-bottom:7px;padding-top:6px;padding-bottom:7px}html:not(.phone) .bjhand~h3{margin:5px 0 4px}html:not(.phone) .bjhand~.cash{margin:4px 0 5px}html:not(.phone) .bjhand~.rule21{gap:3px}html:not(.phone) .bjhand~p{margin:4px 0;line-height:1.12}html:not(.phone) .bjhand~.hxagain{margin-top:9px}
 @media(max-height:700px){.port #hxjack{gap:7px}.port #bjart{margin-bottom:5px!important}.port #hxjack .hx3{gap:8px}.port #hxjack .hp{padding-top:7px;padding-bottom:7px}.port #hxjack .say{font-size:16px}.port #bjart .hxbig{width:52px}.port #bjgot{min-height:50px}}
 .cash .now{box-shadow:0 0 0 2.5px #2f5cbc,0 0 14px #4a90ffaa}
-.bjlock{display:grid;justify-items:center;margin:34px auto 20px;text-align:center}.bjlock span{width:min(170px,40%);transform:rotate(-4deg);filter:drop-shadow(0 8px 12px #3a140888) saturate(.8)}.bjlock svg{display:block;width:100%}.bjlock b{margin-top:20px;font:400 23px/1.1 'Limelight',serif;color:#7a0d18}.bjlock p{margin:4px 0 0;font-size:17px}
+.blr{filter:blur(5px);user-select:none;-webkit-user-select:none}.tl .blr{display:inline-block;filter:blur(4px)}
+.bjshut{position:relative;max-height:600px;overflow:hidden;margin:0 -8px;padding:0 8px;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}.bjshut .blr{pointer-events:none;opacity:.8}
+.bjseal{position:absolute;left:50%;top:150px;translate:-50% 0;width:min(290px,88%);padding:16px 18px 17px;text-align:center;border-radius:5px 18px 5px 18px;color:#f3dfb4;background:var(--weave),radial-gradient(ellipse at 50% 0,#2a55b4,#0000 72%),linear-gradient(#142c62,#050b20);box-shadow:0 0 0 1.5px #d9a648,0 0 0 4px #050b20,0 12px 28px #1a0408aa}.bjseal svg{display:block;width:58px;height:58px;margin:0 auto 7px}.bjseal b{display:block;font:400 25px/1.05 'Limelight',serif;color:#ffe08a}.page .bjseal p{margin:4px 0 0;font-size:17px;line-height:1.12;color:#dfe9fb}
+#rail[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#hxjack *,#hxjack::before,#hxjack::after{animation:none!important}.flipc>i+i{transform:scaleX(0)}.bjk .n2{opacity:1}}
 </style>
 </head>
@@ -1106,8 +1109,8 @@ readDevice();
 // ---------- design ----------
 const DESIGN=(()=>{
 const SCALE=1.4725,CURVE=1.25,INCOME=7,PRICE=7;
-// what the market adds on top: the first three upgrades keep their price, the 4th to 9th cost 20% more, the 10th and later 50% more
-const MARKUP=i=>i<3?1:i<9?1.2:1.5;
+// what the market adds on top: the first three upgrades keep their price, the 4th to 10th cost 20% more, the 11th and later 50% more
+const MARKUP=i=>i<3?1:i<10?1.2:1.5;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fuse=l=>Math.round(60-28*l/8);
 const pip=v=>l=>`+$${+(v*l).toFixed(2)} per pip`,flag=(a,b)=>l=>l?a:b;
@@ -1116,12 +1119,13 @@ const UPGRADES=[
 ['inflation','Inflation',5,1.5,12,pip(.04)],
 ['speed','Sleight of Hand',8,1.6,8,l=>`${Math.round(100-100*.92**l)}% faster`],
 ['combo','Combo Starter',15,1.8,5,l=>`+${25+40*l}% per repeat`],
+['infernal','Infernal Hand',75,1,1,flag('hands pay','no hands'),'combo'], // price() makes it 2.5 times the first Demon’s Eye
 ['eye','Demon’s Eye',30,1.9,4,l=>`timing zone ${100+15*l}%`],
-['hands','Dead Man’s Hand',50,1.6,8,l=>`hands pay +${25*l}%`],
+['hands','Dead Man’s Hand',50,1.6,8,l=>`hands pay +${25*l}%`,'infernal'],
 ['weighted','Weighted Core',80,1.5,12,pip(.2)],
 ['caller','Bone Whisperer',110,3,3,l=>l?`guess every ${35-5*l} rolls, ${l} obey${l>1?'':'s'}`:'guessing locked'],
-['frenzy','Hellfire Gauge',150,1,1,flag('frenzy unlocked','no frenzy')],
-['idol','Golden Idol',250,1.7,6,l=>`${1+.5*l}% jackpot`],
+['idol','Golden Idol',150,1.7,8,l=>`${1+.5*l}% jackpot`],
+['frenzy','Hellfire Gauge',250,1,1,flag('frenzy unlocked','no frenzy')],
 ['nerve','Nerves of Brass',400,1.8,4,l=>`defiance ${9*l}% slower`],
 ['ban1','Ace Exorcism',600,1,1,flag('1 banished','1 can roll')],
 ['heavy','Heavy Hitter',900,1.5,10,pip(.75)],
@@ -1140,7 +1144,8 @@ const UPGRADES=[
 ['diamond','Diamond Core',70000,1.4,10,pip(12)],
 ['ban3','Trinity Ban',240000,1,1,flag('3 banished','3 can roll')],
 ['luck','Loaded Dice',480000,1.9,5,l=>`${20*l}% sure sixes`]
-].map(([k,name,cost,grow,max,fx])=>({k,name,cost,grow,max,fx}));
+].map(([k,name,cost,grow,max,fx,req])=>({k,name,cost,grow,max,fx,req})); // req: the upgrade that has to be bought first
+const barred=(s,u)=>!!u.req&&!s.L[u.req]&&!s.L[u.k];
 const LEVELS=UPGRADES.reduce((a,u)=>a+u.max,0);
 
 /* Effects `e` used by deals and marks.
@@ -1158,14 +1163,14 @@ const MARKS=[
 ];
 const earn=(s,rolls)=>{const g=rolls*avgRoll(s);s.money+=g;s.total+=g};
 const freeLevels=(s,n)=>{const got=[];for(let i=0;i<n;i++){
- const u=UPGRADES.filter(u=>s.L[u.k]<u.max&&u.k!=='luck').sort((a,b)=>price(s,a)-price(s,b))[0];
+ const u=UPGRADES.filter(u=>s.L[u.k]<u.max&&u.k!=='luck'&&!barred(s,u)).sort((a,b)=>price(s,a)-price(s,b))[0];
  if(!u)break;s.L[u.k]++;got.push(u.name)}return got};
 const DEALS=[
 {id:'blood',name:'Blood Money',boon:'Winnings tripled.',price:'The die falls 60% slower. Savour it.',rolls:20,rarity:'common',weight:10,e:{gain:3,time:1.6}},
 {id:'shadow',name:'Pawned Shadow',boon:'Take 45 rolls of pay, right now.',price:'I keep 30% of your winnings.',rolls:40,rarity:'common',weight:10,e:{gain:.7},now:s=>{earn(s,45);return 'Your shadow is mine. The cash is yours.'}},
 {id:'loan',name:'Crossroads Loan',boon:'Take 70 rolls of pay, right now.',price:'My shop charges you 25% more.',rolls:60,rarity:'common',weight:9,e:{price:1.25},now:s=>{earn(s,70);return 'Signed. Mind the interest.'}},
 {id:'finger',name:'The Sixth Finger',boon:'+25% chance of a sure six.',price:'The bones take twice as long to wake.',rolls:30,rarity:'uncommon',weight:7,e:{six:.25,wake:2}},
-{id:'pocket',name:'Gilded Pocket',boon:'+6% jackpot chance.',price:'Infernal Hands pay nothing.',rolls:40,rarity:'common',weight:9,e:{gold:.06,hand:0}},
+{id:'pocket',name:'Gilded Pocket',boon:'+6% jackpot chance.',price:'Infernal Hands pay nothing.',rolls:40,rarity:'common',weight:9,e:{gold:.06,hand:0},ok:s=>has(s,'infernal')},
 {id:'blind',name:'Borrowed Eyes',boon:'Timing zones 60% wider.',price:'Winnings cut by 15%.',rolls:50,rarity:'common',weight:8,e:{zone:1.6,gain:.85}},
 {id:'tailor',name:'Tailor of Skin',boon:'Repeats build twice the combo.',price:'Winnings cut by 20%.',rolls:35,rarity:'common',weight:9,e:{repeat:2,gain:.8}},
 {id:'oracle',name:'The Oracle’s Tongue',boon:'A guess that misses by one still counts as right.',price:'Winnings cut by 10%.',rolls:40,rarity:'uncommon',weight:7,e:{near:1,gain:.9}},
@@ -1178,11 +1183,11 @@ const DEALS=[
 {id:'glass',name:'The Hourglass',boon:'The die falls 25% faster, forever.',price:'Hand me half your purse.',rolls:0,rarity:'rare',weight:4,e:{time:.75},now:s=>{s.money/=2;return 'The sand runs faster now.'}},
 {id:'noose',name:'A Tighter Noose',boon:'Winnings +35%, forever.',price:'Timing zones 20% narrower, forever.',rolls:0,rarity:'rare',weight:4,e:{gain:1.35,zone:.8}},
 {id:'faced',name:'Two-Faced',boon:'+10% chance to double, forever.',price:'Tithe coins pay half, forever.',rolls:0,rarity:'rare',weight:4,e:{crit:.1,tithe:.5}},
-{id:'marked',name:'Marked Deck',boon:'Hands pay double, forever.',price:'The die falls 6% slower, forever.',rolls:0,rarity:'rare',weight:4,e:{hand:2,time:1.06}},
+{id:'marked',name:'Marked Deck',boon:'Hands pay double, forever.',price:'The die falls 6% slower, forever.',rolls:0,rarity:'rare',weight:4,e:{hand:2,time:1.06},ok:s=>has(s,'infernal')},
 {id:'key',name:'The Furnace Key',boon:'Hellfire needs a third less heat, forever.',price:'Hellfire burns 15% shorter, forever.',rolls:0,rarity:'rare',weight:4,ok:s=>!!s.L.frenzy,e:{need:.67,flen:.85}},
 {id:'soul',name:'The Whole Soul',boon:'Winnings doubled, forever.',price:'My prices rise 40%, forever.',rolls:0,rarity:'legendary',weight:2,e:{gain:2,price:1.4}},
 {id:'tallow',name:'Tallow and Bone',boon:'+20% chance your candles survive a miss.',price:'Winnings cut by 25%.',rolls:40,rarity:'uncommon',weight:7,e:{wax:.2,gain:.75}},
-{id:'bowl',name:'The Beggar’s Bowl',boon:'Tithe coins pay triple.',price:'Infernal Hands pay half.',rolls:45,rarity:'common',weight:9,e:{tithe:3,hand:.5}},
+{id:'bowl',name:'The Beggar’s Bowl',boon:'Tithe coins pay triple.',price:'Infernal Hands pay half.',rolls:45,rarity:'common',weight:9,e:{tithe:3,hand:.5},ok:s=>has(s,'infernal')},
 {id:'moth',name:'Moth to the Flame',boon:'+15% chance of a sure six.',price:'The die falls 40% slower.',rolls:25,rarity:'common',weight:8,e:{six:.15,time:1.4}},
 {id:'bell',name:'The Passing Bell',boon:'Hellfire needs half the heat.',price:'Repeats build half the combo.',rolls:40,rarity:'uncommon',weight:7,ok:s=>!!s.L.frenzy,e:{need:.5,repeat:.5}},
 {id:'thorns',name:'Crown of Thorns',boon:'Seizing fate and defying the house pay double.',price:'Timing zones 35% narrower.',rolls:40,rarity:'uncommon',weight:7,e:{seize:2,zone:.65}},
@@ -1274,8 +1279,8 @@ function newRun(circle,marks){
  const s={circle:Math.max(1,circle|0),marks:[...(marks||[])],money:0,total:0,rolls:0,best:0,combo:0,frenzies:0,time:0,hands:0,calls:0,L:{},streak:0,last:0,rail:[],candles:0,charge:0,sinceCheck:0,sinceDeal:0,sinceDefy:0,boons:[],ach:[],die:'std',deals:0,perfRow:0,defyRow:0,guess:0,asked:0,omen:0,omenAt:omenAt(),curse:null,lastCurse:'',wards:0,falls:0,pure:0,jackpots:0,clean:0,sinceSwap:SWAP,swapSeen:0,dry:0,bj:[],haunt:{f:0,left:0,ask:0,bans:[],now:0,charge:99},sixes:0,repeats:0,hits:0,perfects:0,trips:0,four:0,bought:0,tithes:0,contracts:0,defies:0,grand:0,ema:0,jobs:[]};
  UPGRADES.forEach(u=>s.L[u.k]=0);return s}
 const nice=n=>{const p=10**Math.max(0,Math.floor(Math.log10(n))-1);return Math.max(1,Math.round(n/p)*p)};
-const price=(s,u)=>nice(SCALE*u.cost**CURVE*u.grow**s.L[u.k]*(u.k==='caller'&&s.L.caller?5:1)*(UPGRADES.indexOf(u)<UPGRADES.length/2?1.1:1)*MARKUP(UPGRADES.indexOf(u))*PRICE**(s.circle-1)*mul(s,'price'));
-const canBuy=(s,u)=>s.L[u.k]<u.max&&s.money>=price(s,u);
+const price=(s,u)=>u.k=='infernal'?nice(2.5*price({...s,L:{...s.L,eye:0}},UPGRADES.find(x=>x.k=='eye'))):nice(SCALE*u.cost**CURVE*u.grow**s.L[u.k]*(u.k==='caller'&&s.L.caller?5:1)*(UPGRADES.indexOf(u)<UPGRADES.length/2?1.1:1)*MARKUP(UPGRADES.indexOf(u))*PRICE**(s.circle-1)*mul(s,'price'));
+const canBuy=(s,u)=>!barred(s,u)&&s.L[u.k]<u.max&&s.money>=price(s,u);
 const progress=s=>UPGRADES.reduce((a,u)=>a+s.L[u.k],0)/LEVELS;
 const rollTime=(s,frenzy)=>Math.max(.35,1.4*.92**s.L.speed*.93**s.L.hyper*mul(s,'time'))*(frenzy?.5:mul(s,'cold'));
 const frenzyNeed=s=>Math.max(6,Math.round(fuse(s.L.fuse)*mul(s,'need')));
@@ -1400,8 +1405,8 @@ const JOBS=[
 {id:'hits',t:n=>`Seize fate ${n>1?n+" times":"once"}`,n:[6,8,11],of:s=>s.hits,icon:'eye',w:3},
 {id:'perfects',t:n=>`Strike dead centre ${n} times`,n:[3,4,7],of:s=>s.perfects,icon:'eye',w:2,hard:1},
 {id:'repeats',t:n=>`Repeat a face ${n} times`,n:[14,21,31],of:s=>s.repeats,icon:'combo',w:3},
-{id:'trips',t:n=>`Fill ${n} hands of three of a kind or better`,n:[3,4,6],of:s=>s.trips,icon:'hands',w:3},
-{id:'hands',t:n=>`Get paid for ${n} hands`,n:[11,17,23],of:s=>s.hands,icon:'marked',w:2},
+{id:'trips',t:n=>`Fill ${n} hands of three of a kind or better`,n:[3,4,6],of:s=>s.trips,icon:'hands',w:3,ok:s=>has(s,'infernal')},
+{id:'hands',t:n=>`Get paid for ${n} hands`,n:[11,17,23],of:s=>s.hands,icon:'marked',w:2,ok:s=>has(s,'infernal')},
 {id:'asks',t:n=>`Guess the next roll ${n>1?n+' times':'once'}`,n:[2,3,4],of:s=>s.asked,icon:'caller',w:3,ok:s=>has(s,'caller')},
 {id:'frenzies',t:n=>`Enter Hellfire ${n>1?n+' times':'once'}`,n:[1,2,3],of:s=>s.frenzies,icon:'frenzy',w:2,ok:s=>has(s,'frenzy')},
 {id:'four',t:n=>`Light four candles ${n>1?n+' times':'at once'}`,n:[1,2,3],of:s=>s.four,icon:'wax',w:2,hard:1,ok:s=>progress(s)>.25},
@@ -1422,7 +1427,7 @@ function newJob(s,rng=Math.random){
 const rerollCost=s=>3+(s.rerolls|0);
 function reroll(s,rng=Math.random){const old=s.jobs,neu=[];while(neu.length<3)neu.push(newJob({...s,jobs:[...old,...neu]},rng));s.jobs=neu;s.rerolls=(s.rerolls|0)+1}
 const fillJobs=(s,rng)=>{while(s.jobs.length<3)s.jobs.push(newJob(s,rng))};
-return {FOREVER,rerollCost,reroll,JOBS,jobOf,jobAt,fillJobs,SEALS,ALTAR,altar,sealsOpen,heirloom,bankSouls,HEX,SWAP,swapLeft,stuck,tooLate,CURSES,OMEN,SPELL,omenAt,liftCost,drawCurse,wet,DICE,dieE,has,nextStreak,gates,dieX,interest,seize:s=>mul(s,'seize'),UPGRADES,newRun,price,canBuy,progress,rollTime,frenzyNeed,frenzyLen,goldChance,critChance,checkDue,checkSpec,waxChance,faces,probs,pickFace,hauntNeed,hauntLen,hauntable,hauntBan,LOCKS,isNear,guessOdds,mul,debtDue,candleX,dealNeed,comboX,payout,avgRoll,resolveHand,HANDS,DEALS,dealDue,drawDeals,takeDeal,tickBoons,tithe,offline,MARKS,drawMarks,circleName,ACH,LINES};
+return {FOREVER,rerollCost,reroll,JOBS,jobOf,jobAt,fillJobs,SEALS,ALTAR,altar,sealsOpen,heirloom,bankSouls,HEX,SWAP,swapLeft,stuck,tooLate,CURSES,OMEN,SPELL,omenAt,liftCost,drawCurse,wet,DICE,dieE,has,nextStreak,gates,dieX,interest,seize:s=>mul(s,'seize'),UPGRADES,newRun,price,barred,canBuy,progress,rollTime,frenzyNeed,frenzyLen,goldChance,critChance,checkDue,checkSpec,waxChance,faces,probs,pickFace,hauntNeed,hauntLen,hauntable,hauntBan,LOCKS,isNear,guessOdds,mul,debtDue,candleX,dealNeed,comboX,payout,avgRoll,resolveHand,HANDS,DEALS,dealDue,drawDeals,takeDeal,tickBoons,tithe,offline,MARKS,drawMarks,circleName,ACH,LINES};
 })();
 
 // ---------- visual ----------
@@ -2965,7 +2970,8 @@ const ART=(()=>{
   speed:p('M13 43L11 30Q6 22 9 20Q12 19 15 26L14 9Q15 5 18 9L20 22L21 6Q23 2 25 6L26 22L29 8Q31 5 33 9L31 25L35 18Q39 16 38 21L33 34L32 43Z',R,`stroke="${E}" stroke-width="1"`)+die(5,17,24,13,B,'#8a1420',-10),
   combo:die(6,6,17,20,R,'#fbeecb',-12)+die(6,23,9,20,G,'#5a1a08',12),
   eye,blind:eye+l('M7 9L41 39',K,5)+l('M7 9L41 39','#d9a441',2.4),
-  hands:card(24,22,-32,spade)+card(24,22,-11,heart)+card(24,22,11,spade)+card(24,22,32,heart),
+  infernal:flame()+die(6,4,24,18,R,'#fbeecb',-12)+die(6,26,24,18,R,'#fbeecb',12),
+ hands:card(24,22,-32,spade)+card(24,22,-11,heart)+card(24,22,11,spade)+card(24,22,32,heart),
   weighted:p('M16 14Q16 5 24 5Q32 5 32 14H28Q28 9 24 9Q20 9 20 14Z',S)+p('M12 14H36L42 42H6Z',S,`stroke="${K}" stroke-width="1"`)+die(1,17,20,14)+l('M14 17L10 38','#fff8',1.6),
   caller:mouth,oracle:mouth+c(24,8,4.5,F),tongue:p('M6 14Q24 4 42 14Q40 26 33 26L31 38Q29 45 24 38Q19 45 17 38L15 26Q8 26 6 14Z',R)+p('M9 15Q24 9 39 15L36 21L32 16L29 21L24 16L19 21L16 16L12 21Z',B)+l('M24 24V36','#5a0810',2),
   frenzy:flame(),adren:flame(R)+p('M27 9L16 27H23L20 41L33 21H25Z'),
@@ -3200,8 +3206,8 @@ function buildBook({D,ART,$,mini,fmt,clock,get,pers,life,jack,sound,deny}){
  const orb='<svg class="orb" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="#c9a24b" stroke-width="13"/><circle cx="50" cy="50" r="38" fill="none" stroke="#140508" stroke-width="10"/><path d="M69 17A38 38 0 0 1 87 42" fill="none" stroke="#e8a020" stroke-width="9"/><path d="M76 22.500A38 38 0 0 1 83.500 32" fill="none" stroke="#fff6c8" stroke-width="9"/><g><circle cx="50" cy="12" r="12" fill="url(#dGlow)"/><circle cx="50" cy="12" r="6" fill="#ffe9a0" stroke="#ff6a1a" stroke-width="2"/></g></svg>';
  const HAND={pair:[4,4],two:[3,3,5,5],three:[2,2,2],house:[2,2,2,5,5],straight:[2,3,4,5,6],four:[5,5,5,5],five:[6,6,6,6,6]};
  const RANK=['common','uncommon','rare','legendary'],LIST=[...D.DEALS].sort((a,b)=>RANK.indexOf(a.rarity)-RANK.indexOf(b.rarity));
- // Blackjack sits under the Infernal Hands once he has opened the game; until then a sealed card holds its place
- const jackLock='<div class="bjlock"><span>'+jack.back()+'</span><b>A card, face down</b><p>Beat the house once and he will turn it.</p></div>';
+ // Blackjack sits under the Infernal Hands once he has opened the game; until then the page is a blur under a seal
+ const jackLock=()=>head('Blackjack','hands')+'<div class="bjshut"><div class="blr" inert aria-hidden="true">'+jackPage(s0,{bj:[['K','spades'],['8','hearts']],ace:0}).replace(/^<h2>.*?<\/h2>/,'')+'</div><div class="bjseal">'+jack.seal+'<b>Locked</b><p>Opens with your second run.</p></div></div>',s0={};
  const jackPage=(s,P)=>{const h=P.bj||[],t=jack.sum(h),pay=jack.pays[t];return head('Blackjack','hands',P.ace?P.ace+(P.ace>1?' Aces':' Ace')+' held':'')+'<p class="lead">Every 3 to 5 minutes he turns a card. Name its colour first.</p>'
   +`<div class="bjhand${h.length?'':' none'}"><div class="bjfan" style="--n:${h.length}">${h.length?h.map(([r,n],i)=>`<span style="--i:${i}">${jack.face(r,n)}</span>`).join(''):`<span>${jack.back()}</span>`}</div><div><small>Your hand</small><b>${h.length?t:'Empty'}</b><p>${h.length?`+${5*h.length}% to all winnings`:'Win a card to start it'}</p>${pay?`<em>Worth ${pay}${ART.rune('soul')} now</em>`:''}</div></div><div class="rule21">`
   +[['crit','Call the colour','Right wins a quarter of your purse, wrong loses it. Wait 20 seconds and he calls for you.'],['flip','Double or nothing','After a win, risk it again. Three cards at most.'],['hands','Keep the cards you win','Each adds 5% to winnings. Lose, and you keep them.'],['soul','Cash in for souls','When he deals or after a win, at 17 to 20. Exactly 21 pays by itself. Over 21, the hand is gone.']].map(([i,a,b])=>`<div>${ic(i)}<span><b>${a}</b>${b}</span></div>`).join('')
@@ -3223,7 +3229,7 @@ function buildBook({D,ART,$,mini,fmt,clock,get,pers,life,jack,sound,deny}){
   +step(3,'Seize fate',tap+' on the gold for ×3, dead centre for ×5.',orb+'<em class="fx">×3</em>')
   +step(4,'Defy the house','At 3, 6 and 9 candles the gold moves. Miss, and two go out.',`<div class="duel"><i>${ART.icon('nerve')}</i>${orb}</div>`)+'</ol>'+(isTouch?'':'<div class="keys">'+[['Space','Roll'],['1-6','Guess'],['A','Auto'],['D','Bargain'],['X','Lift curse'],['C','Dice'],['S','Altar'],['L','Log'],['R B','Red, black'],['M','Mute'],['Esc','Settings']].map(([a,b])=>`<span><kbd>${a}</kbd>${b}</span>`).join('')+'</div>'),
   head('More rules','luck')+'<div class="scns">'
-  +scn('Infernal Hands','Every five rolls pay like a poker hand.','<div class="five">'+HAND.house.map((f,i)=>`<i style="--i:${i}">${mini(f)}</i>`).join('')+'</div>')
+  +scn('Infernal Hands','Unlock them in the market. Five rolls pay like poker.','<div class="five">'+HAND.house.map((f,i)=>`<i style="--i:${i}">${mini(f)}</i>`).join('')+'</div>')
   +scn('Hellfire','Rolls fill the gauge. Then they fly and pay double.','<div class="gauge"><s></s><b>Hellfire ×2</b></div>')
   +scn('Dealer’s Bargain','Pick one of three. Violet cards last the whole run.',`<div class="fan3"><i>${ART.icon('greed')}</i><i class="ev">${ART.icon('soul')}</i><i>${ART.icon('luck')}</i></div>`)
   +scn('Curses',`Hit the gold three times, or carry it for ${D.SPELL[0]} to ${D.SPELL[D.SPELL.length-1]} seconds.`,`<div class="tri"><i>${ART.icon('hexeye')}</i><u></u><u></u><u></u></div>`)
@@ -3231,11 +3237,11 @@ function buildBook({D,ART,$,mini,fmt,clock,get,pers,life,jack,sound,deny}){
   +tile('caller','Bone Whisperer','Guess a roll right and it lands again.')+tile('contract','Tasks','Three on the left. They pay cash and souls.')
   +tile('soul','The altar','Souls buy blessings that outlive every run.')+tile('tithe','Tithe coin',(isTouch?'Tap':'Click')+' it before it burns away.')
   +tile('plat','Dice case','Each die has a trick. Swap every 100 rolls.')+tile('crit','Deeds','Each one adds 5% to all winnings.')
-  +tile('hands','Blackjack','Opens after your first win.')+tile('idol','Black Market',isTouch?'Prices climb. Pick what helps you most.':'Shift-click buys as many as you can afford.')
+  +tile('hands','Blackjack',jackOpen()?'Call the colour of his card. Keep what you win.':'<span class="blr" aria-label="Locked until your second run">Call the colour of his card. Keep what you win.</span>')+tile('idol','Black Market',isTouch?'Prices climb. Pick what helps you most.':'Shift-click buys as many as you can afford.')
   +'</div>']}],
  ['hands','Hands','hands','#5a2a7a','#2a0e44',(s,P)=>[
-  head('Infernal Hands','hands')+'<p class="lead">Five rolls make a hand. It pays this many average rolls.</p>'+D.HANDS.filter(h=>h.mult).map(h=>`<div class="kv big">${dice(HAND[h.id])}<span>${h.name}</span><b>${x(D.resolveHand(s,HAND[h.id].concat([1,6].filter(f=>!HAND[h.id].includes(f)).slice(0,5-HAND[h.id].length),h.id=='pair'?[3]:[])).mult)}</b></div>`).join('')+'<button type="button" class="hxagain hh" data-teach="hand">Show how hands work</button>',
-  jackOpen()?jackPage(s,P):jackLock]],
+  head('Infernal Hands','hands')+'<p class="lead">'+(D.has(s,'infernal')?'':'Buy Infernal Hand in the market to start. ')+'Five rolls make a hand. It pays this many average rolls.</p>'+D.HANDS.filter(h=>h.mult).map(h=>`<div class="kv big">${dice(HAND[h.id])}<span>${h.name}</span><b>${x(D.resolveHand(s,HAND[h.id].concat([1,6].filter(f=>!HAND[h.id].includes(f)).slice(0,5-HAND[h.id].length),h.id=='pair'?[3]:[])).mult)}</b></div>`).join('')+'<button type="button" class="hxagain hh" data-teach="hand">Show how hands work</button>',
+  jackOpen()?jackPage(s,P):jackLock()]],
  ['bones','Bones','caller','#1a6a5a','#06302a',s=>{const p=D.probs(s);return[
   head('Bone Whisperer','caller')+'<p class="lead">When the bones wake, guess the next roll. Be right and the die obeys you.</p><div class="bfact"><div><b>'+D.hauntNeed(s)+' rolls</b>between two guesses</div><div><b>'+D.hauntLen(s)+(D.hauntLen(s)>1?' rolls':' roll')+'</b>the die obeys you</div></div>'
   +'<h3>Your chances now</h3><div class="pulls">'+[1,2,3,4,5,6].map(f=>{const k=D.hauntable(s,f)?D.guessOdds(s,f):0;return `<span style="--k:${k.toFixed(2)}">${mini(f)}<b>${k?Math.round(100*k)+'%':'gone'}</b></span>`}).join('')+'</div><div class="rule21">'
@@ -3289,7 +3295,7 @@ function load(){
  s=extra(D.newRun(1,[]));
  try{
   const d=JSON.parse(localStorage.getItem(SAVE));
-  if(d&&d.s){const b=D.newRun(d.s.circle||1,d.s.marks||[]);const L={...b.L};for(const k in L)L[k]=Math.min(d.s.L&&d.s.L[k]|0,D.UPGRADES.find(u=>u.k==k).max);s=extra({...b,...d.s,L});s.jobs=(Array.isArray(s.jobs)?s.jobs:[]).filter(j=>j&&D.jobOf(j)&&j.n>0&&isFinite(j.from)).slice(0,3).map(j=>({id:j.id,n:+j.n,from:+j.from,souls:clamp(j.souls|0,1,16),pay:clamp(+j.pay||0,0,280)}));if(d.s.sinceSwap===undefined)s.sinceSwap=s.rolls;fresh=false;return d.at||0}
+  if(d&&d.s){const b=D.newRun(d.s.circle||1,d.s.marks||[]);const L={...b.L};for(const k in L)L[k]=Math.min(d.s.L&&d.s.L[k]|0,D.UPGRADES.find(u=>u.k==k).max);if(L.hands)L.infernal=1;s=extra({...b,...d.s,L});s.jobs=(Array.isArray(s.jobs)?s.jobs:[]).filter(j=>j&&D.jobOf(j)&&j.n>0&&isFinite(j.from)).slice(0,3).map(j=>({id:j.id,n:+j.n,from:+j.from,souls:clamp(j.souls|0,1,16),pay:clamp(+j.pay||0,0,280)}));if(d.s.sinceSwap===undefined)s.sinceSwap=s.rolls;fresh=false;return d.at||0}
   const o=JSON.parse(localStorage.getItem(OLD));
   if(o&&o.S&&o.L){for(const u of D.UPGRADES)if(o.L[u.k])s.L[u.k]=Math.min(u.max,o.L[u.k]|0);for(const k of['money','total','rolls','best','combo','frenzies','time'])if(isFinite(o.S[k]))s[k]=+o.S[k];fresh=!s.rolls}
  }catch(e){}
@@ -3309,7 +3315,9 @@ try{const d=JSON.parse(localStorage.getItem(DICEKEY));if(d){const whole=v=>Math.
 // all-time stats: finished runs are added up here, and the run in play is counted on top when the log shows them
 const SUMS=['total','rolls','sixes','hands','guess','asked','perfects','jackpots','frenzies','deals','contracts','time','wards','falls'],TOPS=['best','combo','perfBest','circle'];
 P.met={}; // which introductions have been read
-{let a={};try{const d=JSON.parse(localStorage.getItem(DICEKEY))||{};a=d.all||{};for(const k of['hand','bone'])if(d.met&&d.met[k])P.met[k]=1}catch(e){}P.all={runs:0};for(const k of['runs',...SUMS,...TOPS])P.all[k]=Math.max(0,+a[k]||0)}
+{let a={};try{const d=JSON.parse(localStorage.getItem(DICEKEY))||{};a=d.all||{};// 2: the hand's lesson was read at the market, where it is unlocked now
+ if(d.met){if(d.met.hand==2)P.met.hand=2;if(d.met.bone)P.met.bone=1}}catch(e){}P.all={runs:0};for(const k of['runs',...SUMS,...TOPS])P.all[k]=Math.max(0,+a[k]||0)}
+if(!P.wins&&!P.all.runs)P.rb=0; // still on the first run: Blackjack has not been introduced yet
 const lifetime=()=>{const a={...P.all};if(s.rolls){a.runs++;for(const k of SUMS)a[k]+=+s[k]||0}for(const k of TOPS)a[k]=Math.max(a[k],+s[k]||0);return a};
 // fresh goes, so the save that follows always replaces the run that was just counted
 const archive=()=>{if(!s.rolls)return;P.all=lifetime();fresh=false;saveDice()};
@@ -3317,7 +3325,7 @@ const saveDice=()=>{if(!noSave)try{localStorage.setItem(DICEKEY,JSON.stringify(P
 // a save from before the altar is paid for the deeds and wins it already has
 if(!P.deeds){P.deeds=D.ACH.map(a=>a.id).filter(i=>s.ach.includes(i));const n=3*P.deeds.length+20*P.wins;P.souls+=n;P.got+=n;if(n)saveDice()}
 if(s.deals)P.pact=P.deedOn=1;
-s.die=P.sel;s.altar=P.altar;s.bj=P.bj;if(!s.haunt||s.haunt.ask===undefined)s.haunt={f:0,left:0,ask:0,now:0,charge:99};if(!Array.isArray(s.haunt.bans))s.haunt.bans=s.haunt.ban?[s.haunt.ban]:[];s.guess|=0;s.asked|=0;if(s.curse&&!(s.curse.left>0&&D.CURSES.some(c=>c.id==s.curse.id)))s.curse=null;P.hexed=P.hexed||{};P.hx|=0;s.jobs=(s.jobs||[]).filter(j=>D.jobOf(j));s.dry|=0;
+if(!s.L.infernal)s.rail=[];s.die=P.sel;s.altar=P.altar;s.bj=P.bj;if(!s.haunt||s.haunt.ask===undefined)s.haunt={f:0,left:0,ask:0,now:0,charge:99};if(!Array.isArray(s.haunt.bans))s.haunt.bans=s.haunt.ban?[s.haunt.ban]:[];s.guess|=0;s.asked|=0;if(s.curse&&!(s.curse.left>0&&D.CURSES.some(c=>c.id==s.curse.id)))s.curse=null;P.hexed=P.hexed||{};P.hx|=0;s.jobs=(s.jobs||[]).filter(j=>D.jobOf(j));s.dry|=0;
 // one timed bargain at a time; pacts that last the whole run do not count
 const bound=()=>s.boons.some(b=>b.left>0&&b.left<1e6),dealDue=()=>!bound()&&(D.dealDue(s)||!P.pact&&s.sinceDeal>=22);
 // every new run starts with whatever the altar has granted
@@ -3465,8 +3473,8 @@ const lap=t=>{const h=t/3600|0,m=t%3600/60|0,z=String(t%60|0).padStart(2,'0');re
 function statLine(){const e=$('stats').children;[s.rolls.toLocaleString('en-US')+(s.rolls==1?' roll':' rolls'),'best '+fmt(s.best),lap(s.time)].forEach((t,i)=>{if(e[i].t!==t)e[i].textContent=e[i].t=t});e[2].title='Time at the table'}
 function ui(){
  let gate=0,maxed=0,ready=0;
- for(const u of D.UPGRADES){const l=s.L[u.k],max=l>=u.max,p=max?0:D.price(s,u);if(!l)gate++;const tease=!l&&gate==3;u.el.hidden=!l&&gate>3;if(max)maxed++;if(u.el.hidden)continue;
-  const h=tease?SEAL+'<b>Sealed pact</b><small>Buy a pact above to break the seal</small>':`<span class="ic">${ART.icon(u.k)}</span><b>${u.name}</b>${max?'':`<em>${fmt(p)}</em>`}<small>${max?u.fx(l):step(u.fx(l),u.fx(l+1)).join(' → <u>')+'</u>'}</small><span class="pips">${'◆'.repeat(l)+'◇'.repeat(u.max-l)}</span>`;
+ for(const u of D.UPGRADES){const l=s.L[u.k],max=l>=u.max,p=max?0:D.price(s,u);const bar=D.barred(s,u);if(!l&&!bar)gate++;const tease=!l&&(bar||gate==3);u.el.hidden=!l&&(gate>3||bar&&gate>2);if(max)maxed++;if(u.el.hidden)continue;
+  const h=tease?SEAL+'<b>Sealed pact</b><small>'+(bar?'Buy '+D.UPGRADES.find(x=>x.k==u.req).name+' to break the seal':'Buy a pact above to break the seal')+'</small>':`<span class="ic">${ART.icon(u.k)}</span><b>${u.name}</b>${max?'':`<em>${fmt(p)}</em>`}<small>${max?u.fx(l):step(u.fx(l),u.fx(l+1)).join(' → <u>')+'</u>'}</small><span class="pips">${'◆'.repeat(l)+'◇'.repeat(u.max-l)}</span>`;
   if(u.h!==h)u.el.innerHTML=u.h=h;const can=!tease&&!max&&s.money>=p;if(can)ready++;
   if(u.can!==can){u.can=can;u.el.disabled=!can;u.el.classList.toggle('ready',can)}u.el.classList.toggle('max',max);u.el.style.setProperty('--p',tease||max?0:clamp(s.money/p,0,1).toFixed(3))}
  $('sold').hidden=!maxed;$('shopbtn').classList.toggle('ready',!!ready);
@@ -3474,7 +3482,7 @@ function ui(){
  $('circle').textContent=(s.circle>1?`Circle ${s.circle}: `:'')+D.circleName(s.circle);
  $('fbar').hidden=!D.has(s,'frenzy');$('auto').hidden=!s.L.dealer;$('auto').textContent='Auto: '+(auto?'on':'off');
  statLine();
- hauntUi();hxUi();
+ $('rail').hidden=!D.has(s,'infernal');hauntUi();hxUi();
  const perm=s.boons.filter(b=>!(b.left>0&&b.left<1e6)).length,bt=perm+'~'+s.boons.map(b=>b.id).join('~')+'~'+P.bj.map(c=>c[0]).join();
  if(bt!==odds){odds=bt;$('boons').replaceChildren(...(perm?[Object.assign(document.createElement('div'),{className:'boon permc',textContent:perm+(perm>1?' lasting pacts':' lasting pact')})]:[]),...(P.bj.length?[handChip()]:[]),...s.boons.filter(b=>b.left>0&&b.left<1e6).map(dealChip))}
  for(const b of s.boons){const e=document.querySelector(`.pactc[data-id="${b.id}"]`);if(e){const d=D.DEALS.find(x=>x.id==b.id);e.querySelector('strong').textContent=b.left;e.querySelector('s').style.transform=`scaleX(${clamp(b.left/(d&&d.rolls||b.left),0,1)})`;e.classList.toggle('low',b.left<=5)}}
@@ -3776,7 +3784,7 @@ function land(){
  else if(had&&Math.random()<waxChance()){waxHolds(had)}
  else if(had){s.candles=0;s.defied=0;stage.setCandles(0,true);if(had>1){sfx.snuff();stage.fx('snuff',.7)}}
  // hand
- s.rail.push(face);rail();
+ if(D.has(s,'infernal')){s.rail.push(face);rail()}
  if(s.rail.length>=5){const h=D.resolveHand(s,s.rail.slice(0,5)),r=rank(h);if(h.id=='five'&&face!=6)s.pure=1;s.rail=[];if(r){s.hands++;if(!/^(pair|two)$/.test(h.id))s.trips++;s.money+=h.bonus;handWin=h.bonus;s.total+=h.bonus;s.handBest=Math.max(s.handBest|0,r);if(r>=6)gainSouls(1);if(r>=4)s.grand++}
   handT=1.1;handText(h.name,r?'+'+fmt(h.bonus):'No pay');if(r){sfx.hand(r);slots.forEach((e,i)=>setTimeout(()=>{e.classList.remove('win');void e.offsetWidth;e.classList.add('win');setTimeout(()=>e.classList.remove('win'),800)},i*45));stage.fx('hand',clamp(r/7,.1,1));if(r>=3){banner(h.name,'+'+fmt(h.bonus),r>=4?3:2);stage.fx('coins',clamp(r/7,.2,1));if(r>=5)line('hand','shock',false)}}}
  else if(handT<=0)handHint();
@@ -3813,12 +3821,12 @@ function hxOpen(t){$('hxit').textContent=t;openModal('hxintro')}
 const hxStrike=()=>{s.omen=s.omenAt;hxNow=true;sfx.heartbeat(1);ui();later(1,()=>{if(live()&&!rolling&&!chk&&hxDue())roll()})};
 $('hxgot').onclick=()=>{if(modal!='hxintro')return;const first=!P.hx;if(first){P.hx=2;s.omen=0;s.omenAt=D.omenAt();saveDice()}sfx.dealTake();closeModal();ui();save();wait=Math.max(wait,.4);if(first&&hxNow)hxStrike()};
 document.addEventListener('click',e=>{if(modal=='ledscr'&&e.target.closest('.hxagain')){const k=e.target.closest('.hxagain').dataset.teach;closeModal();if(k)return teach(k);sfx.dealOpen();hxOpen('Curses')}});
-// the Infernal Hand, the Bone Whisperer and Blackjack explain themselves once: at the first hand that pays, when the guesses unlock,
-// and after the first win (rbClock asks for that one). The admin unlock asks for all three again
-const TEACH={hand:{id:'hxhand',mood:'offer',ready:()=>s.hands>0&&!tutNow&&!shopOpen&&handT<=0},bone:{id:'hxbone',mood:'laugh',ready:()=>D.has(s,'caller')&&s.rolls>0},jack:{id:'hxjack',mood:'offer',ready:()=>false}};
+// the Infernal Hand, the Bone Whisperer and Blackjack explain themselves once: when the market unlocks the hands or the guesses,
+// and as the second run starts (rbClock asks for that one). The admin unlock asks for the first two again
+const TEACH={hand:{id:'hxhand',mood:'offer',ready:()=>D.has(s,'infernal')},bone:{id:'hxbone',mood:'laugh',ready:()=>D.has(s,'caller')&&s.rolls>0},jack:{id:'hxjack',mood:'offer',ready:()=>false}};
 let teachAsk=[],teachT=0,teachOn='';
 function teachClock(dt){
- const k=['hand','bone','jack'].find(k=>teachAsk.includes(k)||!P.met[k]&&TEACH[k].ready());if(!k){teachT=0;return false}
+ const k=['hand','bone'].find(k=>teachAsk.includes(k)||!P.met[k]&&TEACH[k].ready());if(!k){teachT=0;return false}
  if(!teachAsk.includes(k)&&(frz>0||$('goalcard').classList.contains('show')))return false;
  if(rolling||chk)return false;teachT+=dt;if(teachT<.7||bw&&teachT<4)return true;
  teachT=0;teachAsk=teachAsk.filter(x=>x!=k);shutShop();teach(k,true);return true}
@@ -3836,7 +3844,7 @@ function teach(k,first){
  else if(k=='jack'){
   const card=(r,n)=>`<span class="hxc cd">${cardFace(r,n)}</span>`,flip=(r,n)=>`<span class="flipc"><i>${cardBack()}</i><i>${cardFace(r,n)}</i></span>`;
   $('bjart').innerHTML=card('Q','hearts')+card('7','diamonds')+card('A','hearts')+`<div class="hxbig">${flip('J','spades')}</div>`+card('A','spades')+card('9','clubs')+card('K','spades');
-  say=P.wins?'You beat the house once. Now he plays for more than money.':'One card, two colours. He plays for more than money.';
+  say=P.wins?'You beat the house once. Now he plays for more than money.':'Back for a second run? Now he plays for more than money.';
   panels=panel(`<div class="bjc"><b class="r">${suit('hearts')}</b>${flip('7','hearts')}<b class="k">${suit('spades')}</b></div>`,'Call red or black','Every 3 to 5 minutes he turns a card for a quarter of your purse. Win, and go double or nothing.')
    +panel(`<div class="bjk">${[['K','spades'],['5','hearts'],['4','diamonds']].map(([r,n],i)=>`<span style="--i:${i}">${cardFace(r,n)}</span>`).join('')}<div>${[5,10,15].map((v,i)=>`<em class="n${i}">+${v}%</em>`).join('')}</div></div>`,'Keep what you win','Every card you win joins your hand and adds 5% to all winnings.')
    +panel(`<div class="bjl">${Object.keys(STAND).map((v,i)=>`<span style="--i:${i}"><b>${v}</b><em>${STAND[v]}${soulIc}</em></span>`).join('')}</div>`,'Stop close to 21',`Cash in at 17 to 20 for souls. Exactly 21 pays ${STAND[21]} and an Ace. Go over, and the hand is gone.`)}
@@ -3849,7 +3857,7 @@ function teach(k,first){
    +panel(`<div class="dm obey"><span style="--i:0">${die(4)}</span><b>=</b><span style="--i:1">${die(4)}</span><span class="so">${soulIc}</span></div>`,'Be right, it obeys',`${len>1?`The next ${len} rolls land`:'The next roll lands'} on your number again, and you earn a soul.`)}
  e.querySelector('.say').textContent=say;e.querySelector('.hx3').innerHTML=panels;teachOn=first?k:'';
  sfx.dealOpen();if(first){stage.mood(TEACH[k].mood,3);if(k=='jack')line('deal','offer')}openModal(TEACH[k].id);e.scrollTop=0}
-function teachDone(){if(!/^hx(hand|bone|jack)$/.test(modal))return;if(teachOn){if(teachOn!='jack')P.met[teachOn]=1;else if(P.rb<2){P.rb=2;s.rbIn=RB.gap();save()}teachOn='';saveDice()}sfx.dealTake();closeModal();if(on)ui();wait=Math.max(wait,.4)}
+function teachDone(){if(!/^hx(hand|bone|jack)$/.test(modal))return;if(teachOn){if(teachOn!='jack')P.met[teachOn]=teachOn=='hand'?2:1;else if(P.rb<2){P.rb=2;s.rbIn=RB.gap();save()}teachOn='';saveDice()}sfx.dealTake();closeModal();if(on)ui();wait=Math.max(wait,.4)}
 $('hhgot').onclick=$('bngot').onclick=$('bjgot').onclick=teachDone;
 function hxUi(){const o=$('omen'),c=s.curse,live=hxOn()&&!s.won,k=clamp(s.omen/s.omenAt,0,1),box=$('hxchip');o.hidden=!live;box.hidden=!live||!c;body.classList.toggle('cursed',live&&!!c&&on);
  o.classList.toggle('held',!!c);if(c&&!o.hidden){o.classList.remove('near','full');o.querySelector('em').textContent='You are cursed';o.title='The eye closes when the curse ends'}
@@ -3901,7 +3909,7 @@ $('deal').querySelector('small').textContent=isTouch?'Tap to hear it':'Click or 
 $('deal').onclick=()=>{$('deal').blur();openDeal()};
 function syncStage(){stage.setTheme(themeOf());stage.setSkin(skin());stage.setTier(D.progress(s));stage.setCandles(s.candles,false);rail();music.intensity(D.progress(s))}
 
-// blackjack: once the house has fallen, the dealer sometimes stops the table and turns one card. Red or black.
+// blackjack: from the second run on, the dealer sometimes stops the table and turns one card. Red or black.
 // Right doubles the stake, wrong loses it. He asks every 3 to 5 minutes of play, and picks for you if you dither.
 const RB={share:.25,time:20,think:15,cards:3,gap:()=>180+Math.random()*120};
 const SUIT={hearts:'M24 43C9 31 4 24 4 16A10.500 10.500 0 0 1 24 11.500A10.500 10.500 0 0 1 44 16C44 24 39 31 24 43Z',diamonds:'M24 3Q31 14 41 24Q31 34 24 45Q17 34 7 24Q17 14 24 3Z',spades:'M24 3C33 15 44 21 44 30.500A9.300 9.300 0 0 1 27 34.500Q28 41 33 45H15Q20 41 21 34.500A9.300 9.300 0 0 1 4 30.500C4 21 15 15 24 3Z',clubs:'M24 3A10 10 0 0 1 31.500 19.600A10 10 0 1 1 27 33Q28 41 33 45H15Q20 41 21 33A10 10 0 1 1 16.500 19.600A10 10 0 0 1 24 3Z'};
@@ -3923,10 +3931,12 @@ function standUi(){const ok=canStand(),b=$('rbstand');b.hidden=!ok;if(ok)b.inner
 const rbStake=()=>{const lose=s.money*RB.share;return{lose,win:Math.max(lose,8*D.avgRoll(s))}};
 // a moment when nothing else is going on; asked for by hand, he will even interrupt Hellfire
 const rbCalm=()=>live()&&!rolling&&!chk&&!shopOpen&&!tutNow&&(rbDue>1||frz<=0&&!bw);
-const jackOn=()=>P.wins>0||P.rb>1;
+// he deals from the second run on, and nothing else opens the game
+const jackOn=()=>P.wins>0||P.all.runs>0;
 function rbClock(dt){
- if(P.rb<2&&(P.wins>0||rbDue>1)){if(((rbWait-=dt)<=0||rbDue>1)&&rbCalm()){teach('jack',true);return true}return false}
- if(jackOn()&&!rbDue){if(!(s.rbIn>0&&s.rbIn<=300))s.rbIn=RB.gap();if((s.rbIn-=dt)<=0)rbDue=1}
+ if(!jackOn()){rbDue=0;return false}
+ if(P.rb<2){if(((rbWait-=dt)<=0||rbDue>1)&&rbCalm()){teach('jack',true);return true}return false}
+ if(!rbDue){if(!(s.rbIn>0&&s.rbIn<=300))s.rbIn=RB.gap();if((s.rbIn-=dt)<=0)rbDue=1}
  if(rbDue&&rbCalm()){openRb();return true}return false}
 // one card face down on the felt
 function rbDeal(){const r=rb,st=r.st;r.phase='call';r.age=0;r.t=RB.time;r.tick=6;$('rbscr').className='screen show'+(r.n?' again':'');const c=$('rbcard');c.className='';c.style.animation='none';void c.offsetWidth;c.style.animation='';$('rbface').innerHTML='';
@@ -3992,7 +4002,7 @@ $('leave').onclick=()=>{save();location.reload()};
 function play(){
  uncurse(true);rb=null;rbDue=0;rbWait=2.6;cine=false;on=true;rolling=false;chk=null;hxNow=hxAsk=false;hxOwed=teachT=0;teachAsk=[];$('check').hidden=true;frz=0;gold=false;auto=!!s.L.dealer;wait=1.7;coinT=40*(1-.08*D.altar(s,'plate'));shown=s.money;$('money').textContent=fmt(shown);fresh=false;tutHold=3;if(guided('goal')&&!P.tut.roll)wait=3.2; // the devil shows for 2 seconds, then one more to breathe
  $('title').classList.remove('show');body.className='playing';stage.title(false);syncStage();stage.setSign('?','Place your bet',s.faced.slice(-6));scene='play';music.scene('play');if(!s.rolls&&!guided('roll'))dieQ.push({id:s.die,head:'Selected die',sub:dieOf(s.die).id=='std'?'No tricks. No curses.':dieOf(s.die).boon,foot:P.own.length?(isTouch?'Tap Dice':'Press C')+' to swap it now, free of charge':'Eleven other dice are hidden here'});handHint();ui();resize();reveal(2);if(P.moved){const n=P.moved;P.moved=0;saveDice();later(3,()=>toast('The altar was rebuilt',`${many(n)} returned to you. Spend them again`))}sfx.demonLaugh();stage.mood('laugh',2);
- if(s.rolls<1)later(2.2,()=>{line('greet','offer');if(!guided('roll'))goalCard()});else later(2.2,()=>{if(live())line('greet','offer')});
+ if(s.rolls<1)later(2.2,()=>{line('greet','offer');if(!guided('roll')&&!(jackOn()&&P.rb<2))goalCard()});else later(2.2,()=>{if(live())line('greet','offer')});
 }
 $('enter').onclick=()=>{if(on)return;initAudio();sfx.titleStart();if(s.won){$('title').classList.remove('show');stage.title(false);stage.finale(3);scene='end';music.scene('end');showEnd();return}
  play();if(savedAt)away((Date.now()-savedAt)/1000)};
@@ -4084,10 +4094,10 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{sfx.click();
 $('how').onclick=()=>openLog('rules');$('tset').onclick=$('menubtn').onclick=()=>openPanel('setscr');$('how2').onclick=()=>{closeModal();openLog('rules')};
 $('how').innerHTML=INFO+'<span>How to play</span>';$('tset').innerHTML=ART.cog()+'<span>Settings</span>';$('menubtn').innerHTML=ART.cog()+'<span>Settings</span>';$('ledgerbtn').innerHTML=ART.tome()+'<span>Log</span>';$('dealcrest').innerHTML=ART.devil('14 0 172 190');
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k=='deeds'){learnt('deeds');tutAt=0}});
-const book=buildBook({D,ART,$,mini,fmt,clock,get:()=>s,pers:()=>P,life:lifetime,jack:{on:jackOn,face:cardFace,back:cardBack,sum:handSum,pays:STAND},sound:()=>sfx.page(),deny:()=>sfx.denied()});
+const book=buildBook({D,ART,$,mini,fmt,clock,get:()=>s,pers:()=>P,life:lifetime,jack:{on:jackOn,face:cardFace,back:cardBack,sum:handSum,pays:STAND,seal:SEAL},sound:()=>sfx.page(),deny:()=>sfx.denied()});
 function openLog(k){if(modal||cine&&on||chk)return;initAudio();book.open(k);sfx.page();openModal('ledscr')}
 {let t=0,skip=false;const b=$('ledgerbtn'),stop=()=>clearTimeout(t);
-b.addEventListener('pointerdown',()=>{stop();skip=false;t=setTimeout(()=>{if(!live())return;skip=true;for(const u of D.UPGRADES)s.L[u.k]=u.max;for(const a of D.ALTAR)P.altar[a.id]=a.max;P.got=Math.max(P.got,D.SEALS[4]);P.pact=1;s.jobs=s.jobs.filter(j=>j.id!='pact');checkDice();P.deedOn=1;hxAsk=true;teachAsk=['hand','bone','jack'];saveDice();syncStage();ui();altarMark();save();sfx.sold()},15000)});
+b.addEventListener('pointerdown',()=>{stop();skip=false;t=setTimeout(()=>{if(!live())return;skip=true;for(const u of D.UPGRADES)s.L[u.k]=u.max;for(const a of D.ALTAR)P.altar[a.id]=a.max;P.got=Math.max(P.got,D.SEALS[4]);P.pact=1;s.jobs=s.jobs.filter(j=>j.id!='pact');checkDice();P.deedOn=1;hxAsk=true;teachAsk=['hand','bone'];saveDice();syncStage();ui();altarMark();save();sfx.sold()},15000)});
 for(const e of['pointerup','pointercancel','pointerleave'])b.addEventListener(e,stop);b.addEventListener('contextmenu',e=>e.preventDefault());
 b.onclick=()=>{b.blur();if(skip){skip=false;return}openLog('run')}}
 for(const i of['ledgerbtn','menubtn','how','tset'])$(i).onpointerenter=()=>sfx.hover();
@@ -4102,11 +4112,11 @@ addEventListener('keydown',e=>{
  if(e.code=='Escape'){if(modal=='dealscr')$('refuse').click();else if(modal=='hxintro')$('hxgot').click();else if(/^hx(hand|bone|jack)$/.test(modal))teachDone();else if(modal=='rbscr')shutRb();else if(modal)closeModal();else if(on&&!cine)openPanel('setscr');return}
  if(e.ctrlKey&&e.code=='KeyE'&&on){e.preventDefault();sfx.knock();return}
  if(e.altKey&&!e.ctrlKey&&!e.metaKey&&/^(Digit|Numpad)[1-467]$/.test(e.code)){e.preventDefault();if(!live())return;
-  const n=e.code.slice(-1);if(n=='2'){rbDue=2;return}if(n=='7'){goalCard();return}
+  const n=e.code.slice(-1);if(n=='2'){if(jackOn())rbDue=2;else toast('Blackjack is locked','It opens with your second run');return}if(n=='7'){goalCard();return}
   if(n=='3'){if(s.curse)return toast('Already cursed','One at a time');if(!P.hx){hxNow=true;return}hxStrike();return}
   if(n=='4'){P.pact=1;s.jobs=s.jobs.filter(j=>j.id!='pact');gainSouls(500);ui();return}
   if(n=='1'){if(bound())toast('One bargain at a time','Finish the one you signed first');else if(D.dealDue(s))openDeal();else{s.sinceDeal=1e4;s.seen.deal=1;ui()}}
-  else{for(const u of D.UPGRADES)s.L[u.k]=u.max;auto=true;hxAsk=true;teachAsk=['hand','bone','jack'];sfx.sold();checkDice();syncStage();ui();save()}return}
+  else{for(const u of D.UPGRADES)s.L[u.k]=u.max;auto=true;hxAsk=true;teachAsk=['hand','bone'];sfx.sold();checkDice();syncStage();ui();save()}return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.code=='KeyM'){opt.mute=!opt.mute;volumes();saveOpt();soundUi();toast(opt.mute?'Sound off':'Sound on');return}
  if(modal=='dealscr'&&/^(Digit|Numpad)[123]$/.test(e.code)){const c=$('dealcards').children[+e.code.slice(-1)-1];if(c)c.click();return}
